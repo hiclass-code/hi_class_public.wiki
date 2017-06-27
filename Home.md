@@ -8,7 +8,7 @@ Horndeski is the most general scalar-tensor theory described by second-order equ
 
 The publicly available version (hi_class teaser) is presented and described in:
 
-    *hi_class: Horndeski in the Cosmic Linear Anisotropy Solving System M. Zumalacarregui, E. Bellini, I. Sawicki, J. Lesgourgues, P. Ferreira 1605.06102
+    * hi_class: Horndeski in the Cosmic Linear Anisotropy Solving System M. Zumalacarregui, E. Bellini, I. Sawicki, J. Lesgourgues, P. Ferreira 1605.06102
 
 
 Hi_CLASS has been used to obtain results in the following publications:
