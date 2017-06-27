@@ -11,12 +11,14 @@ Hi_CLASS has been used to obtain results in the following publications:
    * Nonlinear evolution of the BAO scale in alternative theories of gravity E. Bellini, M. Zumalacarregui PRD92 (2015) 063522
    * Constraints on deviations from LCDM within Horndeski gravity E. Bellini, A. Cuesta, R. Jimenez, L. Verde JCAP 1602 (2016)
    * Gravity at the horizon: on relativistic effects, CMB-LSS correlations and ultra-large scales in Horndeski's theory J. Renk, M. Zumalacarregui, F. Montanari 1604.03487
+   * The Observational Future of Cosmological Scalar-Tensor Theories D. Alonso, E. Bellini, P. G. Ferreira, M. Zumalacarregui PRD95 (2017) 063502 
 
 ## The Code
 
 Hi_CLASS is currently being developed by
 
    * Emilio Bellini (main developer)
+   * Pedro G. Ferreira
    * Julien Lesgourgues
    * Ignacy Sawicki
    * Miguel Zumalacarregui (main developer)
