@@ -6,17 +6,24 @@ Hi_CLASS implements Horndeski's theory in the modern [Cosmic Linear Anisotropy S
 
 Horndeski is the most general scalar-tensor theory described by second-order equations of motion, and contains many well known models, including (but by no means limited to) covariant Galileons, Brans-Dicke, f(R), k-essence and quintesssence. Hi_CLASS relies on a powerfull formulation of the Effective Field Theory for Dark Energy developed by E. Bellini and I. Sawicki (see JCAP 1407 (2014) 050).
 
+The publicly available version (hi_class teaser) is presented and described in:
+
+* hi_class: Horndeski in the Cosmic Linear Anisotropy Solving System M. Zumalacarregui, E. Bellini, I. Sawicki, J. Lesgourgues, P. Ferreira 1605.06102
+
+
 Hi_CLASS has been used to obtain results in the following publications:
 
    * Nonlinear evolution of the BAO scale in alternative theories of gravity E. Bellini, M. Zumalacarregui PRD92 (2015) 063522
    * Constraints on deviations from LCDM within Horndeski gravity E. Bellini, A. Cuesta, R. Jimenez, L. Verde JCAP 1602 (2016)
    * Gravity at the horizon: on relativistic effects, CMB-LSS correlations and ultra-large scales in Horndeski's theory J. Renk, M. Zumalacarregui, F. Montanari 1604.03487
+   * The Observational Future of Cosmological Scalar-Tensor Theories D. Alonso, E. Bellini, P. G. Ferreira, M. Zumalacarregui PRD95 (2017) 063502 
 
 ## The Code
 
 Hi_CLASS is currently being developed by
 
    * Emilio Bellini (main developer)
+   * Pedro G. Ferreira
    * Julien Lesgourgues
    * Ignacy Sawicki
    * Miguel Zumalacarregui (main developer)
