@@ -28,6 +28,8 @@ Hi_CLASS is currently being developed by
    * Ignacy Sawicki
    * Miguel Zumalacarregui (main developer)
 
-We are very grateful to Thomas Tram for his invaluable advice and Janina Renk for puting Hi_CLASS to work during her Master's thesis and suggesting improvements.
+We are very grateful to Thomas Tram for his invaluable advice and Carlos Garcia-Garcia and Janina Renk for puting Hi_CLASS to work during her Master's thesis and suggesting improvements.
+
+The bulk of the hi_class Wiki has been developed by Carlos Garcia-Garcia.
 
 Hi_CLASS has been tested against EFTCAMB and the Galileon code developed by Barreira et al. (also based on CAMB). In the latter case the results agree within 1% for the CMB-TT spectra, 0.1% for matter power spectra and, 0.01% for the background expansion (using default parameters). 
