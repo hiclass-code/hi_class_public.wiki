@@ -1,35 +1,36 @@
 # Horndeski in the Cosmic Linear Anisotropy Solving System
 
+
 ## The Science
 
-Hi_CLASS implements Horndeski's theory in the modern [Cosmic Linear Anisotropy Solving System](www.class-code.net). It can be used to compute any linear observable in seconds, including cosmological distances, CMB, matter power and number count spectra. Hi_CLASS can be readily interfaced with Monte Python to test Gravity and Dark Energy models.
+<img src="http://miguelzuma.github.io/imgs/hi_class.gif" width="200" align="right">
 
-Horndeski is the most general scalar-tensor theory described by second-order equations of motion, and contains many well known models, including (but by no means limited to) covariant Galileons, Brans-Dicke, f(R), k-essence and quintesssence. Hi_CLASS relies on a powerfull formulation of the Effective Field Theory for Dark Energy developed by E. Bellini and I. Sawicki (see JCAP 1407 (2014) 050).
+hi_class implements Horndeski's theory in the modern [Cosmic Linear Anisotropy Solving System](www.class-code.net). It can be used to compute any linear observable in seconds, including cosmological distances, CMB, matter power and number count spectra. hi_class can be readily interfaced with [MontePython](https://github.com/brinckmann/montepython_public), [CosmoSIS](https://bitbucket.org/joezuntz/cosmosis/wiki/Home) and the [Core Cosmology Library](https://github.com/LSSTDESC/CCL) to test Gravity and Dark Energy models.
 
-The publicly available version (hi_class teaser) is presented and described in:
+Horndeski is the most general scalar-tensor theory described by second-order equations of motion, and contains many well known models, including (but by no means limited to) covariant Galileons, Brans-Dicke, f(R), k-essence and quintesssence. Hi_CLASS relies on a powerful formulation of the Effective Field Theory for Dark Energy developed in [(Bellini & Sawicki 2014)](http://inspirehep.net/record/1290333).
 
-* hi_class: Horndeski in the Cosmic Linear Anisotropy Solving System M. Zumalacarregui, E. Bellini, I. Sawicki, J. Lesgourgues, P. Ferreira 1605.06102
+The publicly available version (hi_class v1) is presented and described in:
 
+* _hi_class: Horndeski in the Cosmic Linear Anisotropy Solving System_  
+M. Zumalacarregui, E. Bellini, I. Sawicki, J. Lesgourgues, P. Ferreira [JCAP 1708 (2017) 019](http://inspirehep.net/record/1462237)
 
-Hi_CLASS has been used to obtain results in the following publications:
+If you use hi_class in a project, please cite at least the above papers and the original CLASS paper [(Blas _et al._ 2011)](http://inspirehep.net/record/896300).
 
-   * Nonlinear evolution of the BAO scale in alternative theories of gravity E. Bellini, M. Zumalacarregui PRD92 (2015) 063522
-   * Constraints on deviations from LCDM within Horndeski gravity E. Bellini, A. Cuesta, R. Jimenez, L. Verde JCAP 1602 (2016)
-   * Gravity at the horizon: on relativistic effects, CMB-LSS correlations and ultra-large scales in Horndeski's theory J. Renk, M. Zumalacarregui, F. Montanari 1604.03487
-   * The Observational Future of Cosmological Scalar-Tensor Theories D. Alonso, E. Bellini, P. G. Ferreira, M. Zumalacarregui PRD95 (2017) 063502 
+hi_class has been used to obtain results in dozens of scientific publications [(see full list)](http://miguelzuma.github.io/hi_class_public/#pubs).
 
 ## The Code
+
+hi_class has been validates against similar codes [(Bellini _et al._ 2017)](http://inspirehep.net/record/1625713). The results show sub-percent accuracy on cosmological observables across a broad class of models.
+
+To learn how to use CLASS/hi_class please visit the [resources section](http://miguelzuma.github.io/hi_class_public/#resources) and the examples in this Wiki. 
 
 Hi_CLASS is currently being developed by
 
    * Emilio Bellini (main developer)
    * Pedro G. Ferreira
    * Julien Lesgourgues
-   * Ignacy Sawicki
+   * Ignacy Sawicki (main developer)
    * Miguel Zumalacarregui (main developer)
 
-We are very grateful to Thomas Tram for his invaluable advice and Carlos Garcia-Garcia and Janina Renk for puting Hi_CLASS to work during her Master's thesis and suggesting improvements.
+We are very grateful to Thomas Tram for his invaluable advice and Carlos Garcia-Garcia and Janina Renk for continuous work on hi_class. The bulk of the hi_class Wiki has been developed by Carlos Garcia-Garcia.
 
-The bulk of the hi_class Wiki has been developed by Carlos Garcia-Garcia.
-
-Hi_CLASS has been tested against EFTCAMB and the Galileon code developed by Barreira et al. (also based on CAMB). In the latter case the results agree within 1% for the CMB-TT spectra, 0.1% for matter power spectra and, 0.01% for the background expansion (using default parameters). 
