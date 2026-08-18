@@ -13,6 +13,8 @@ The publicly available version (hi_class v1) is presented and described in:
 
 * _hi_class: Horndeski in the Cosmic Linear Anisotropy Solving System_  
 M. Zumalacarregui, E. Bellini, I. Sawicki, J. Lesgourgues, P. Ferreira [JCAP 1708 (2017) 019](http://inspirehep.net/record/1462237)
+* _hi_class: Background Evolution, Initial Conditions and Approximation Schemes_  
+ E. Bellini, I. Sawicki, M. Zumalacarregui [JCAP 02 (2020) 008](https://inspirehep.net/literature/1752568)
 
 If you use hi_class in a project, please cite at least the above papers and the original CLASS paper [(Blas _et al._ 2011)](http://inspirehep.net/record/896300).
 
