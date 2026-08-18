@@ -26,13 +26,7 @@ hi_class has been validates against similar codes [(Bellini _et al._ 2017)](http
 
 To learn how to use CLASS/hi_class please visit the [resources section](http://miguelzuma.github.io/hi_class_public/#resources) and the examples in this Wiki. 
 
-Hi_CLASS is currently being developed by
+hi_class is developed by a team of cosmologists — see [who develops hi_class](http://miguelzuma.github.io/hi_class_public/#team) for the current list and the acknowledgements.
 
-   * Emilio Bellini (main developer)
-   * Pedro G. Ferreira
-   * Julien Lesgourgues
-   * Ignacy Sawicki (main developer)
-   * Miguel Zumalacarregui (main developer)
-
-We are very grateful to Thomas Tram for his invaluable advice and Carlos Garcia-Garcia and Janina Renk for continuous work on hi_class. The bulk of the hi_class Wiki has been developed by Carlos Garcia-Garcia.
+The bulk of this Wiki has been developed by Carlos Garcia-Garcia.
 
