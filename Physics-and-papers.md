@@ -33,6 +33,7 @@ References harvested from the headers of the shipped example files in `gravity_m
 | Tracker quintessence (`quintessence_tracker.ini`) | Amalgamation of standard tracker potentials; see e.g. [astro-ph/9910214](https://arxiv.org/abs/astro-ph/9910214) |
 | α-attractor dark energy (`alpha_attractor_canonical.ini`) | Linder · [1505.00815](https://arxiv.org/abs/1505.00815); García-García et al. · [1803.00661](https://arxiv.org/abs/1803.00661) (nomenclature and best fits) and [1905.03753](https://arxiv.org/abs/1905.03753) |
 | Conformally coupled cubic Galileon (`cccg_exp.ini`, `cccg_exp_canonical.ini`) | Zumalacárregui · [2003.06396](https://arxiv.org/abs/2003.06396) · PRD 102 (2020) 023523 |
+| Beyond Horndeski: `glpv_galileon` & `propto_omega_bh` (`glpv_galileon_*.ini`, `propto_omega_bh.ini`) | Traykova, Bellini & Ferreira · [1902.10687](https://arxiv.org/abs/1902.10687); GLPV class · [1404.6495](https://arxiv.org/abs/1404.6495); beyond Horndeski from disformal couplings · Zumalacárregui & García-Bellido [1308.4685](https://arxiv.org/abs/1308.4685); DHOST (work in progress) · Ben Achour et al. [1608.08135](https://arxiv.org/abs/1608.08135) |
 
 ## Learning materials
 

@@ -1,8 +1,9 @@
 # Publishing this wiki (not a wiki page — delete or exclude when publishing)
 
 This branch (`wiki` in `hi_class_pub_devel`) holds the rebuilt hi_class wiki, written for the
-next public release (devel `hi_class` @ 90e58bcd or later: shooting fix, smg precision
-defaults, Brans–Dicke attractor IC, cccg_exp — all example inis run out of the box).
+next public release (devel `hi_class` @ 1fb224c2 or later: shooting fix, smg precision
+defaults, Brans–Dicke attractor IC, cccg_exp, beyond-Horndeski models — all 16 example
+inis run out of the box).
 
 The live wiki is the git repository `git@github.com:hiclass-code/hi_class_public.wiki.git`
 (branch `master`). Pushing there publishes instantly; there is no PR/review step.
@@ -11,12 +12,7 @@ The live wiki is the git repository `git@github.com:hiclass-code/hi_class_public
 
 1. Update the version line on `Home.md` ("hi_class v3 (built on CLASS v3.3.4)") to the
    chosen release tag, and re-check the model pages against any last-minute model changes.
-2. `Beyond-Horndeski-GLPV.md` documents the `v3-beyond_horndeski` branch as a
-   branch-only feature. If that branch gets merged into the release, remove the
-   "branch feature" banner and the *(branch)* markers in `_Sidebar.md`, `Home.md`,
-   `Covariant-theories.md`, `Parametrized-alphas.md` and `Output-files.md`;
-   otherwise leave them.
-3. Remove this file from the tree (`git rm PUBLISHING.md && git commit`).
+2. Remove this file from the tree (`git rm PUBLISHING.md && git commit`).
 4. Publish, replacing the old wiki wholesale (deletions of the 2017 pages included):
 
    ```bash

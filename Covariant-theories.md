@@ -9,7 +9,7 @@ A covariant model is specified by its full Horndeski Lagrangian — the function
 Three input keys control the choice of theory:
 
 - `gravity_model` — the name of the Lagrangian (accepted strings and aliases below).
-- `gravity_submodel` — *documented here for the first time*: an optional second key that selects a branch of a model family. It exists for two models: `galileon` (values `cubic`, `quartic`, `quintic`) and `cccg_exp` (values `normal_branch`, `canonical`). When a submodel is given, part of the Lagrangian coefficients are fixed internally and `parameters_smg` shrinks to the remaining free entries. When it is omitted, you provide the full internal parameter vector yourself.
+- `gravity_submodel` — *documented here for the first time*: an optional second key that selects a branch of a model family. It exists for three models: `galileon` (values `cubic`, `quartic`, `quintic`), `glpv_galileon` (value `quartic_cg`) and `cccg_exp` (values `normal_branch`, `canonical`). When a submodel is given, part of the Lagrangian coefficients are fixed internally and `parameters_smg` shrinks to the remaining free entries. When it is omitted, you provide the full internal parameter vector yourself.
 - `parameters_smg` — comma-separated list of the model parameters, in the exact order given below for each model. The number of entries is checked by the code.
 
 To activate the scalar field, set in your `.ini`:
@@ -33,6 +33,7 @@ Throughout this page M_p = 1 (reduced Planck mass units) and φ′ denotes the c
 | Tracker quintessence | `quintessence_tracker` | — | K_ini, P_ini, V₀, n, m, λ | `quintessence_tracker.ini` | [astro-ph/9910214](https://arxiv.org/abs/astro-ph/9910214) |
 | α-attractor quintessence | `alpha_attractor_canonical` | — | f′_ini, f_ini, α, c², p, n | `alpha_attractor_canonical.ini` | [1803.00661](https://arxiv.org/abs/1803.00661) |
 | Covariant Galileon | `galileon` | `cubic` / `quartic` / `quintic` (or none) | cubic: none; quartic: ξ; quintic: ξ, c₃; no submodel: ξ, c₁, c₂, c₃, c₄, c₅, φ_ini | `galileon_3.ini` … `galileon_5nu.ini` | [1406.0485](https://arxiv.org/abs/1406.0485) |
+| Beyond-Horndeski Galileon *(new in this release)* | `glpv_galileon` | `quartic_cg` (or none) | quartic_cg: ξ; no submodel: ξ, c₁, c₂, c₃, c₄, c₅, b₄, b₅, φ_ini | `glpv_galileon_4.ini`, `glpv_galileon_cg.ini` | [1902.10687](https://arxiv.org/abs/1902.10687) |
 | Kinetic gravity braiding | `nkgb` (`n-kgb`, `N-KGB`, `nKGB`) | — | g, n, Rshift0 | `nkgb.ini` | [1110.3598](https://arxiv.org/abs/1110.3598) |
 | Conformally coupled cubic Galileon *(new in this release)* | `cccg_exp` | `normal_branch` / `canonical` (or none) | normal_branch: β, M*²_ini, log₁₀Ω_smg_ini; canonical: β, M*²_ini, log₁₀Ω_smg_ini, c₃; no submodel: Ω_smg_ini, M*²_ini, c₂, c₃, β, V₀ | `cccg_exp.ini`, `cccg_exp_canonical.ini` | [2003.06396](https://arxiv.org/abs/2003.06396) |
 
@@ -160,6 +161,23 @@ The dynamics pulls the field towards the tracker (shift-symmetry attractor) on w
 
 **References:** [Barreira et al. 2014 (1406.0485)](https://arxiv.org/abs/1406.0485), [Renk et al. 2017 (1707.02263)](https://arxiv.org/abs/1707.02263).
 
+## Beyond-Horndeski Galileon — new in this release
+
+**Lagrangian:** the covariant Galileon of the previous section supplemented by constant beyond-Horndeski terms:
+
+- G₂ = c₂X − ½c₁H₀²φ, G₃ = −2c₃X/H₀², G₄ = ½ + c₄X²/H₀⁴, G₅ ∝ c₅X²/H₀⁶ (as above)
+- F₄ = b₄/H₀⁴, F₅ = b₅/H₀⁶ (constant)
+
+The F-terms generate the fifth α-function, the kinetic matter mixing α_H, at the level of linear perturbations. Implementation reference: [Traykova, Bellini & Ferreira (1902.10687)](https://arxiv.org/abs/1902.10687).
+
+**`parameters_smg` = ξ, c₁, c₂, c₃, c₄, c₅, b₄, b₅, φ_ini** (9 entries), where ξ ≡ φ̇H/H₀² sets the initial field velocity as for the plain Galileon and b₄, b₅ are the beyond-Horndeski amplitudes. With `attractor_ic_smg = yes` the field starts on the tracker, solving 5c₅ξ³ + (18c₄ + 24b₄)ξ² − 6c₃ξ + c₂ = 0 (attractor ICs are not implemented for b₅ ≠ 0). The choice b₄ = −c₄ with c₅ = b₅ = 0 sets α_T = 0 exactly, keeping gravitational waves luminal ([Ezquiaga & Zumalacárregui 1710.05901](https://arxiv.org/abs/1710.05901), eq. 21).
+
+**Submodel:** `gravity_submodel = quartic_cg` — the quartic beyond-Horndeski Galileon on the tracker with luminal gravitational waves. Takes a single parameter, ξ; internally c₃ = −1 (field normalization), c₂ and c₄ are fixed by Ω_smg and the tracker condition, b₄ = −c₄ (eq. 2.7 of 1902.10687), and c₁ = c₅ = b₅ = φ_ini = 0.
+
+**Shipped inis:** `glpv_galileon_4.ini` (explicit 9-parameter vector with the luminal-GW tuning) and `glpv_galileon_cg.ini` (the `quartic_cg` submodel). Both run in `Omega_smg_debug` mode — self-consistent Ω_smg shooting currently fails for this model with a background stiffness unrelated to the F-terms — so the scalar evolves at fixed Ω_smg without shooting (see [Running hi_class](Running-hi_class) for what `Omega_smg_debug` does); they also skip the stability tests. For the α_H numerical caveats see the [beyond-Horndeski notes](#beyond-horndeski-and-dhost) at the end of this page.
+
+**References:** [Traykova, Bellini & Ferreira (1902.10687)](https://arxiv.org/abs/1902.10687), [Ezquiaga & Zumalacárregui (1710.05901)](https://arxiv.org/abs/1710.05901).
+
 ## Kinetic gravity braiding (nKGB)
 
 **Lagrangian:** G₂ = −X, G₃ = (1/n) g^((2n−1)/2) Xⁿ/H₀²ⁿ, G₄ = ½ (M_p = 1). This is the self-accelerating "nKGB" branch of kinetic gravity braiding; the normalization of g is chosen so that g·Ω_smg,0 ∼ O(1) for all n.
@@ -203,6 +221,12 @@ The dynamics pulls the field towards the tracker (shift-symmetry attractor) on w
 
 **Reference:** [Zumalacárregui 2020, PRD 102 023523 (2003.06396)](https://arxiv.org/abs/2003.06396).
 
+## Beyond Horndeski and DHOST
+
+hi_class goes beyond the Horndeski class. Currently the GLPV extension ([Gleyzes, Langlois, Piazza & Vernizzi 1404.6495](https://arxiv.org/abs/1404.6495)) is implemented: the two extra Lagrangian functions F₄, F₅ — available as the constant terms of `glpv_galileon` above — raise no new degree of freedom, and at the level of linear perturbations they enter through a single fifth α-function, the kinetic matter mixing α_H (also available directly in the [`propto_omega_bh` parametrization](Parametrized-alphas)). Support for the broader DHOST class (degenerate higher-order scalar-tensor theories) is work in progress; for the theory see [Zumalacárregui & García-Bellido, PRD 89, 064046 (2014)](https://arxiv.org/abs/1308.4685) and [Ben Achour et al., JHEP 12 (2016) 100](https://arxiv.org/abs/1608.08135).
+
+**Numerical caveat for α_H ≠ 0:** the perturbation equations become stiff for k ≳ 0.5/Mpc and the run can die with a "Step size too small" error; the α_H terms are amplified by (k/aH)⁴ factors, so the threshold is roughly independent of the α_H amplitude. Tested mitigations, documented in the shipped inis: restrict the k-range (as `glpv_galileon_cg.ini` does with `P_k_max_h/Mpc = 0.4`), or floor the kineticity (`kineticity_safe_smg = 1e-2`, as `propto_omega_bh.ini` does — rescues parametrized runs at the few-permille level in P(k), but not the covariant Galileon). `propto_omega_bh.ini` also keeps `background_Nloga = 40000`, since the sparser smg default background sampling aggravates the stiffness.
+
 ## Where to go next
 
-The shooting machinery behind `Omega_smg = -1`, `tuning_index_smg`, `tuning_dxdy_guess_smg` and the Planck-mass tuning is described in [Running hi_class](Running-hi_class); the stability tests and the knobs to relax them (`a_min_stability_test_smg`, `cs2_safe_smg`, …) are covered in [Stability and precision](Stability-and-precision). Beyond-Horndeski (GLPV) theories — the covariant `glpv_galileon` and the parametrized `propto_omega_bh` — live on a development branch and are documented in [Beyond Horndeski (GLPV)](Beyond-Horndeski-GLPV). If the theory you need is not in the list above, [Extending hi_class](Extending-hi_class) walks through adding a new covariant model — essentially writing its G-functions into `gravity_smg/gravity_models_smg.c`. The general theory framework is described in the hi_class papers, [Zumalacárregui et al. 2017 (1605.06102)](https://arxiv.org/abs/1605.06102) and [Bellini, Sawicki & Zumalacárregui 2020 (1909.01828)](https://arxiv.org/abs/1909.01828); see also the [website](https://hiclass-code.net) for the full publication list.
+The shooting machinery behind `Omega_smg = -1`, `tuning_index_smg`, `tuning_dxdy_guess_smg` and the Planck-mass tuning is described in [Running hi_class](Running-hi_class); the stability tests and the knobs to relax them (`a_min_stability_test_smg`, `cs2_safe_smg`, …) are covered in [Stability and precision](Stability-and-precision). If the theory you need is not in the list above, [Extending hi_class](Extending-hi_class) walks through adding a new covariant model — essentially writing its G-functions into `gravity_smg/gravity_models_smg.c`. The general theory framework is described in the hi_class papers, [Zumalacárregui et al. 2017 (1605.06102)](https://arxiv.org/abs/1605.06102) and [Bellini, Sawicki & Zumalacárregui 2020 (1909.01828)](https://arxiv.org/abs/1909.01828); see also the [website](https://hiclass-code.net) for the full publication list.

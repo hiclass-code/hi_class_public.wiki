@@ -1,6 +1,6 @@
 # Models: Parametrized alphas
 
-This page is the reference for the six parametrized (EFT-based) gravity models in hi_class, in which the α-functions are specified directly as functions of time. It covers the exact `gravity_model` strings, the meaning and order of every entry of `parameters_smg`, and the functional form each parametrization assumes.
+This page is the reference for the seven parametrized (EFT-based) gravity models in hi_class, in which the α-functions are specified directly as functions of time. It covers the exact `gravity_model` strings, the meaning and order of every entry of `parameters_smg`, and the functional form each parametrization assumes.
 
 ## The α-functions and M*²
 
@@ -27,11 +27,12 @@ expansion_model = lcdm
 expansion_smg = 0.5          # overwritten by the closure equation
 ```
 
-The six available parametrizations, with the length of their `parameters_smg` vector (checked against the parsing in `gravity_smg/gravity_models_smg.c`):
+The seven available parametrizations, with the length of their `parameters_smg` vector (checked against the parsing in `gravity_smg/gravity_models_smg.c`):
 
 | `gravity_model` | entries | `parameters_smg` order |
 |---|---|---|
 | `propto_omega` | 5 | c_K, c_B, c_M, c_T, M*²_ini |
+| `propto_omega_bh` | 6 | c_K, c_B, c_M, c_T, c_H, M*²_ini |
 | `propto_scale` | 5 | c_K, c_B, c_M, c_T, M*²_ini |
 | `constant_alphas` | 5 | c_K, c_B, c_M, c_T, M*²_ini |
 | `eft_alphas_power_law` | 8 | δM²₀, c_K, c_B, c_T, δM²_exp, c_K_exp, c_B_exp, c_T_exp |
@@ -52,6 +53,19 @@ parameters_smg = c_K, c_B, c_M, c_T, M*^2_ini
 ```
 
 The last entry is the initial value of the effective Planck mass, from which M*²(a) is integrated using α_M = c_M Ω_smg(a). Since Ω_smg → 0 at early times, M*²_ini is effectively the early-time Planck mass; `M*^2_ini = 1` recovers the standard value. The default model in `hi_class.ini` is `propto_omega` with `parameters_smg = 1., 0., 0., 0., 1.`, i.e. pure kineticity — a k-essence-like model.
+
+## propto_omega_bh — new in this release
+
+`propto_omega` extended beyond Horndeski: a fifth function, the kinetic matter mixing α_H, is added with the same time dependence,
+
+- α_i(a) = c_i · Ω_smg(a),  for i = K, B, M, T, H.
+
+```
+gravity_model = propto_omega_bh
+parameters_smg = c_K, c_B, c_M, c_T, c_H, M*^2_ini
+```
+
+α_H is the single extra function that beyond-Horndeski (GLPV) theories add to linear perturbations; it mixes the scalar's kinetic term with matter (implementation: [Traykova, Bellini & Ferreira 1902.10687](https://arxiv.org/abs/1902.10687)). The shipped example `gravity_models/propto_omega_bh.ini` runs self-consistently over an `lcdm` expansion; note its numerical guards — with α_H ≠ 0 the perturbations become stiff at k ≳ 0.5/Mpc, so the ini sets `kineticity_safe_smg = 1e-2` (a few-permille effect on P(k)) and keeps `background_Nloga = 40000`. The covariant counterpart (`glpv_galileon`) and the status of beyond-Horndeski/DHOST support are described on [Covariant theories](Covariant-theories).
 
 ## propto_scale
 
@@ -122,10 +136,6 @@ The code translates these into the α basis (with primes denoting d/da and ρ_to
   where C/H² = [ −a² Ω″ + 3 (Ω + a Ω′/2)(ρ_tot + p_tot)/ρ_tot + 3 (ρ_smg + p_smg)/ρ_tot ] / 2 is the EFT kinetic function fixed by Ω(a) and the chosen expansion history.
 
 (In the code's units √ρ_tot = H for a flat universe, so the γ₁ and γ₂ terms scale as (H₀/H)² and H₀/H respectively.) Note that a nonzero Ω contributes to α_B and α_K as well as to α_M, so the γ parametrizations are *not* a relabeling of `eft_alphas_power_law`.
-
-## Beyond Horndeski
-
-A beyond-Horndeski extension of `propto_omega` with a fifth function, the kinetic matter mixing α_H (`gravity_model = propto_omega_bh`), exists on a development branch — see [Beyond Horndeski (GLPV)](Beyond-Horndeski-GLPV).
 
 ## Running an example
 

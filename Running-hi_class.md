@@ -13,7 +13,7 @@ hi_class runs exactly like CLASS: compile it (see [Installation](Installation)),
 
 You can optionally append a precision file (`.pre`), e.g. `./class hi_class.ini cl_ref.pre`.
 
-`hi_class.ini` is the reference input file: it lists and documents every hi_class-specific parameter (standard CLASS parameters are documented in `explanatory.ini`). The files in `gravity_models/` are ready-to-run examples for each implemented covariant theory (see [the table below](#the-shipped-examples)).
+`hi_class.ini` is the reference input file: it lists and documents every hi_class-specific parameter (standard CLASS parameters are documented in `explanatory.ini`). The files in `gravity_models/` are ready-to-run examples for the implemented models (see [the table below](#the-shipped-examples)).
 
 ### Where the output goes
 
@@ -53,8 +53,8 @@ In short: a covariant theory is a full scalar-tensor Lagrangian whose background
 
 The catalogs of available models, with the meaning and ordering of every entry of `parameters_smg`, live on their own pages:
 
-* [Models: Covariant theories](Covariant-theories) — `brans_dicke`, `quintessence_monomial`, `quintessence_tracker`, `alpha_attractor_canonical`, `galileon` (cubic/quartic/quintic), `nkgb`, `cccg_exp`.
-* [Models: Parametrized alphas](Parametrized-alphas) — `propto_omega`, `propto_scale`, `constant_alphas`, `eft_alphas_power_law`, `eft_gammas_power_law`, `eft_gammas_exponential`.
+* [Models: Covariant theories](Covariant-theories) — `brans_dicke`, `quintessence_monomial`, `quintessence_tracker`, `alpha_attractor_canonical`, `galileon` (cubic/quartic/quintic), `glpv_galileon` (beyond Horndeski), `nkgb`, `cccg_exp`.
+* [Models: Parametrized alphas](Parametrized-alphas) — `propto_omega`, `propto_omega_bh` (beyond Horndeski), `propto_scale`, `constant_alphas`, `eft_alphas_power_law`, `eft_gammas_power_law`, `eft_gammas_exponential`.
 * [Models: Expansion history](Expansion-history) — `lcdm`, `wowa`, `wowa_w`, `wede`.
 
 A minimal parametrized run therefore looks like
@@ -126,7 +126,7 @@ If you use `write_parameters = yes`, the tuned parameter values are recorded in 
 
 ## The shipped examples
 
-The `gravity_models/` directory contains 13 ready-made input files, one per covariant-theory configuration. All of them run out of the box with this release:
+The `gravity_models/` directory contains 16 ready-made input files. All of them run out of the box with this release:
 
 | File | Model | What it demonstrates |
 |---|---|---|
@@ -140,11 +140,14 @@ The `gravity_models/` directory contains 13 ready-made input files, one per cova
 | `galileon_4nu.ini` | quartic Galileon + massive ν | Renk+17 best fit with massive neutrinos |
 | `galileon_5.ini` | quintic Galileon | two parameters (ξ, c₃); Barreira+14 best fit |
 | `galileon_5nu.ini` | quintic Galileon + massive ν | Renk+17 best fit with massive neutrinos |
+| `glpv_galileon_4.ini` | beyond-Horndeski Galileon, explicit 9-parameter vector | quartic Galileon + constant F₄ with the b₄ = −c₄ luminal-GW tuning; runs in `Omega_smg_debug` mode (Traykova+19 [1902.10687](https://arxiv.org/abs/1902.10687)) |
+| `glpv_galileon_cg.ini` | beyond-Horndeski Galileon, `quartic_cg` submodel | single parameter ξ; restricts the k-range against the α_H stiffness; `Omega_smg_debug` mode |
+| `propto_omega_bh.ini` | `propto_omega_bh` parametrization | propto_omega + α_H over an `lcdm` expansion, with the α_H stiffness guards (`kineticity_safe_smg`, `background_Nloga`) |
 | `nkgb.ini` | kinetic gravity braiding (nKGB) | shift-symmetric braiding model g(X/Λ⁴)ⁿ with "off-trackerness" parameter Rshift0 (Kimura+11 [1110.3598](https://arxiv.org/abs/1110.3598), Deffayet+10 [1008.0048](https://arxiv.org/abs/1008.0048)) |
 | `quintessence_monomial.ini` | monomial quintessence, V ∝ φᴺ | simplest covariant example; `a_min_stability_test_smg` to avoid the artificial α_K → 0 instability at φ′ → 0 (Marsh+14 [1406.2301](https://arxiv.org/abs/1406.2301)) |
 | `quintessence_tracker.ini` | tracker quintessence, V ∝ φ⁻ⁿ e^{λφᵐ} | early-dark-energy-style tracker with initial kinetic/potential energies set relative to radiation |
 
-There is no separate example file for the parametrized models: `hi_class.ini` itself is the parametrized example (`propto_omega` with α_K = Ω_smg, all other αs zero — a ΛCDM-like baseline).
+For the parametrized models, `hi_class.ini` itself is the baseline example (`propto_omega` with α_K = Ω_smg, all other αs zero — a ΛCDM-like model), and `propto_omega_bh.ini` above is the beyond-Horndeski one.
 
 ## Worked example: reproducing Fig. 2 of the hi_class paper
 
