@@ -123,6 +123,10 @@ The code translates these into the α basis (with primes denoting d/da and ρ_to
 
 (In the code's units √ρ_tot = H for a flat universe, so the γ₁ and γ₂ terms scale as (H₀/H)² and H₀/H respectively.) Note that a nonzero Ω contributes to α_B and α_K as well as to α_M, so the γ parametrizations are *not* a relabeling of `eft_alphas_power_law`.
 
+## Beyond Horndeski
+
+A beyond-Horndeski extension of `propto_omega` with a fifth function, the kinetic matter mixing α_H (`gravity_model = propto_omega_bh`), exists on a development branch — see [Beyond Horndeski (GLPV)](Beyond-Horndeski-GLPV).
+
 ## Running an example
 
 A minimal, runnable `propto_omega` configuration is shown in the code snippet on the website, [hiclass-code.net](https://hiclass-code.net/#code). Remember that one parameter of the background must be adjusted to satisfy the budget (closure) equation — for parametrized models this is by default the Ω_smg entry of `expansion_smg` — as explained in [Running hi_class](Running-hi_class). The choice of expansion history and its parameters is documented in [Models: Expansion history](Expansion-history); stability checks that apply to these models are described in [Stability and precision](Stability-and-precision).

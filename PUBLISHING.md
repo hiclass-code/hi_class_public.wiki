@@ -11,14 +11,19 @@ The live wiki is the git repository `git@github.com:hiclass-code/hi_class_public
 
 1. Update the version line on `Home.md` ("hi_class v3 (built on CLASS v3.3.4)") to the
    chosen release tag, and re-check the model pages against any last-minute model changes.
-2. Remove this file from the tree (`git rm PUBLISHING.md && git commit`).
-3. Publish, replacing the old wiki wholesale (deletions of the 2017 pages included):
+2. `Beyond-Horndeski-GLPV.md` documents the `v3-beyond_horndeski` branch as a
+   branch-only feature. If that branch gets merged into the release, remove the
+   "branch feature" banner and the *(branch)* markers in `_Sidebar.md`, `Home.md`,
+   `Covariant-theories.md`, `Parametrized-alphas.md` and `Output-files.md`;
+   otherwise leave them.
+3. Remove this file from the tree (`git rm PUBLISHING.md && git commit`).
+4. Publish, replacing the old wiki wholesale (deletions of the 2017 pages included):
 
    ```bash
    git push git@github.com:hiclass-code/hi_class_public.wiki.git wiki:master --force
    ```
 
-4. Afterwards, consider adding a hi_class section + wiki link to the public repo's
+5. Afterwards, consider adding a hi_class section + wiki link to the public repo's
    `README.md`/`README.rst` (currently stock CLASS text with no wiki links).
 
 ## Notes

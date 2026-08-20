@@ -38,7 +38,7 @@ Conventions: as everywhere in CLASS output, a `(.)` prefix means the density/pre
 | `braiding_smg` | α_B, the braiding: kinetic mixing between scalar and metric |
 | `tensor_excess_smg` | α_T, the tensor speed excess: c_T² = 1 + α_T |
 | `M2_running_smg` | α_M, the running of the Planck mass: α_M = d ln M*²/d ln a |
-| `beyond_horndeski_smg` | α_H, the beyond-Horndeski (GLPV) function |
+| `beyond_horndeski_smg` | α_H, the beyond-Horndeski (GLPV) function; nonzero only for [GLPV models](Beyond-Horndeski-GLPV), currently on a development branch |
 | `c_s^2` | sound speed squared of scalar perturbations, c_s² = cs2num/D |
 | `kin (D)` | kinetic term of scalar perturbations, D = α_K + (3/2)α_B²; D > 0 avoids ghosts |
 | `Current` | *(covariant only)* the shift current J of the scalar field equation |

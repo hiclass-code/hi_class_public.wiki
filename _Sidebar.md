@@ -8,6 +8,7 @@ Models
 - [Covariant theories](Covariant-theories)
 - [Parametrized (α) models](Parametrized-alphas)
 - [Expansion history](Expansion-history)
+- [Beyond Horndeski (GLPV)](Beyond-Horndeski-GLPV) — *branch*
 
 Reference
 - [Output files](Output-files)
