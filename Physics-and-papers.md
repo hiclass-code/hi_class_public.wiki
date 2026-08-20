@@ -14,7 +14,7 @@ The papers behind hi_class: what to cite, where the formalism is defined, how th
 
 - **Maximal freedom at minimum cost: linear large-scale structure in general modifications of gravity** — Bellini & Sawicki · [arXiv:1404.3713](https://arxiv.org/abs/1404.3713) · JCAP 1407 (2014) 050.
 
-hi_class is built on this reformulation of the effective field theory of dark energy: linear perturbations in any Horndeski model are fully specified by the expansion history H(a), the effective Planck mass M*², and four functions of time — α_K (kineticity), α_B (braiding), α_M (Planck-mass run rate) and α_T (tensor speed excess). See [Models: Parametrized alphas](Models:-Parametrized-alphas) for the definitions and the parametrizations the code implements.
+hi_class is built on this reformulation of the effective field theory of dark energy: linear perturbations in any Horndeski model are fully specified by the expansion history H(a), the effective Planck mass M*², and four functions of time — α_K (kineticity), α_B (braiding), α_M (Planck-mass run rate) and α_T (tensor speed excess). See [Models: Parametrized alphas](Parametrized-alphas) for the definitions and the parametrizations the code implements.
 
 ## Code validation
 
@@ -22,7 +22,7 @@ hi_class is built on this reformulation of the effective field theory of dark en
 
 ## Per-model references
 
-References harvested from the headers of the shipped example files in `gravity_models/`. The models themselves are documented in [Models: Covariant theories](Models:-Covariant-theories); parametrized α-functions and their background choices are in [Models: Parametrized alphas](Models:-Parametrized-alphas) and [Models: Expansion history](Models:-Expansion-history).
+References harvested from the headers of the shipped example files in `gravity_models/`. The models themselves are documented in [Models: Covariant theories](Covariant-theories); parametrized α-functions and their background choices are in [Models: Parametrized alphas](Parametrized-alphas) and [Models: Expansion history](Expansion-history).
 
 | Model (example file) | References |
 |---|---|

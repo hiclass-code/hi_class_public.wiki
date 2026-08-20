@@ -4,7 +4,7 @@ This page is the reference for the covariant (full-Lagrangian) scalar-tensor mod
 
 ## What "covariant" means here
 
-A covariant model is specified by its full Horndeski Lagrangian — the functions G₂(φ,X), G₃(φ,X), G₄(φ,X), G₅(φ,X) with X = ½(φ′/a)² the kinetic term. hi_class then evolves the scalar field and the Friedmann equations together, so the expansion history is a *prediction* of the theory: the keys `expansion_model` / `expansion_smg` do **not** apply here. This is in contrast with [parametrized models](Models:-Parametrized-alphas), where you choose the α-functions and must supply an [expansion history](Models:-Expansion-history) separately.
+A covariant model is specified by its full Horndeski Lagrangian — the functions G₂(φ,X), G₃(φ,X), G₄(φ,X), G₅(φ,X) with X = ½(φ′/a)² the kinetic term. hi_class then evolves the scalar field and the Friedmann equations together, so the expansion history is a *prediction* of the theory: the keys `expansion_model` / `expansion_smg` do **not** apply here. This is in contrast with [parametrized models](Parametrized-alphas), where you choose the α-functions and must supply an [expansion history](Expansion-history) separately.
 
 Three input keys control the choice of theory:
 

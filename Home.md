@@ -25,7 +25,7 @@ Every model shipped in `gravity_models/` runs out of the box. See [Installation]
 | Section | Pages |
 |---|---|
 | Getting started | [Installation](Installation) · [Running hi_class](Running-hi_class) |
-| Models | [Covariant theories](Models:-Covariant-theories) · [Parametrized (α) models](Models:-Parametrized-alphas) · [Expansion history](Models:-Expansion-history) |
+| Models | [Covariant theories](Covariant-theories) · [Parametrized (α) models](Parametrized-alphas) · [Expansion history](Expansion-history) |
 | Reference | [Output files](Output-files) · [Stability, ICs and precision](Stability-and-precision) · [Python wrapper](Python-wrapper) |
 | Development | [Extending hi_class](Extending-hi_class) |
 | Background | [Physics and papers](Physics-and-papers) |

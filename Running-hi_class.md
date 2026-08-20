@@ -53,9 +53,9 @@ In short: a covariant theory is a full scalar-tensor Lagrangian whose background
 
 The catalogs of available models, with the meaning and ordering of every entry of `parameters_smg`, live on their own pages:
 
-* [Models: Covariant theories](Models:-Covariant-theories) — `brans_dicke`, `quintessence_monomial`, `quintessence_tracker`, `alpha_attractor_canonical`, `galileon` (cubic/quartic/quintic), `nkgb`, `cccg_exp`.
-* [Models: Parametrized alphas](Models:-Parametrized-alphas) — `propto_omega`, `propto_scale`, `constant_alphas`, `eft_alphas_power_law`, `eft_gammas_power_law`, `eft_gammas_exponential`.
-* [Models: Expansion history](Models:-Expansion-history) — `lcdm`, `wowa`, `wowa_w`, `wede`.
+* [Models: Covariant theories](Covariant-theories) — `brans_dicke`, `quintessence_monomial`, `quintessence_tracker`, `alpha_attractor_canonical`, `galileon` (cubic/quartic/quintic), `nkgb`, `cccg_exp`.
+* [Models: Parametrized alphas](Parametrized-alphas) — `propto_omega`, `propto_scale`, `constant_alphas`, `eft_alphas_power_law`, `eft_gammas_power_law`, `eft_gammas_exponential`.
+* [Models: Expansion history](Expansion-history) — `lcdm`, `wowa`, `wowa_w`, `wede`.
 
 A minimal parametrized run therefore looks like
 
@@ -104,7 +104,7 @@ For any model with `Omega_smg` set and nonzero, hi_class runs a shooting algorit
 * `tuning_index_smg` — which entry (0-based) of the tuned vector is varied. For covariant theories this is an entry of `parameters_smg`; for parametrized models it is an entry of `expansion_smg` (for `expansion_model = lcdm` the default index 0 is Ω_smg itself, so the "tuning" is trivial).
 * `tuning_dxdy_guess_smg` — the initial guess for how much the parameter moves per unit change of Ω_smg (a dx/dy for the first Newton step; default 1).
 
-You rarely need to set these by hand: every covariant theory ships a sensible default tuning index and guess (e.g. `quintessence_monomial` tunes V₀, the cubic Galileon tunes c₃; the per-model defaults are listed in [Models: Covariant theories](Models:-Covariant-theories)), and each example `.ini` documents its choice. If you do override `tuning_dxdy_guess_smg` for a Galileon model you must also give `tuning_index_smg` explicitly — the code stops otherwise.
+You rarely need to set these by hand: every covariant theory ships a sensible default tuning index and guess (e.g. `quintessence_monomial` tunes V₀, the cubic Galileon tunes c₃; the per-model defaults are listed in [Models: Covariant theories](Covariant-theories)), and each example `.ini` documents its choice. If you do override `tuning_dxdy_guess_smg` for a Galileon model you must also give `tuning_index_smg` explicitly — the code stops otherwise.
 
 Some models additionally tune the effective Planck mass today: with `M2_tuning_smg = yes` a second target `M2_today_smg` is enforced by varying the parameter selected with `tuning_index_2_smg` (see `gravity_models/brans_dicke.ini` and `gravity_models/cccg_exp_canonical.ini` for worked configurations).
 

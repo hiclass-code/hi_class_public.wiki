@@ -61,7 +61,7 @@ pk  = cosmo.pk(0.1, 0.)              # P_m(k,z) in Mpc³, k in 1/Mpc
 cosmo.struct_cleanup()               # free the C structures before the next .set()/.compute()
 ```
 
-The meaning of `Omega_smg = -1` and of each parametrization's `parameters_smg` vector is documented in `hi_class.ini` and on [Models: Parametrized alphas](Models:-Parametrized-alphas); covariant theories set `gravity_model` and `parameters_smg` as in the `gravity_models/` examples ([Models: Covariant theories](Models:-Covariant-theories)), with no `expansion_model` line. If a model is rejected as unstable, `compute()` raises a `CosmoComputationError` — see [Stability and precision](Stability-and-precision).
+The meaning of `Omega_smg = -1` and of each parametrization's `parameters_smg` vector is documented in `hi_class.ini` and on [Models: Parametrized alphas](Parametrized-alphas); covariant theories set `gravity_model` and `parameters_smg` as in the `gravity_models/` examples ([Models: Covariant theories](Covariant-theories)), with no `expansion_model` line. If a model is rejected as unstable, `compute()` raises a `CosmoComputationError` — see [Stability and precision](Stability-and-precision).
 
 All the standard CLASS methods work unchanged: `raw_cl()`, `density_cl()`, `pk_lin()`, `get_transfer()`, `get_current_derived_parameters()`, `angular_distance()`, and so on.
 

@@ -1,6 +1,6 @@
 # Models: Expansion history
 
-This page documents `expansion_model` and its parameter vector `expansion_smg`, which fix the background evolution of the dark energy component in parametrized runs. It applies only to the [parametrized α models](Models:-Parametrized-alphas); in [covariant theories](Models:-Covariant-theories) the expansion history follows from solving the scalar-field equations, and `expansion_model` is not even read by the code.
+This page documents `expansion_model` and its parameter vector `expansion_smg`, which fix the background evolution of the dark energy component in parametrized runs. It applies only to the [parametrized α models](Parametrized-alphas); in [covariant theories](Covariant-theories) the expansion history follows from solving the scalar-field equations, and `expansion_model` is not even read by the code.
 
 ## What it controls
 

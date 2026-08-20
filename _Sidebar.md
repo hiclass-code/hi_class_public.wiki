@@ -5,9 +5,9 @@ Getting started
 - [Running hi_class](Running-hi_class)
 
 Models
-- [Covariant theories](Models:-Covariant-theories)
-- [Parametrized (α) models](Models:-Parametrized-alphas)
-- [Expansion history](Models:-Expansion-history)
+- [Covariant theories](Covariant-theories)
+- [Parametrized (α) models](Parametrized-alphas)
+- [Expansion history](Expansion-history)
 
 Reference
 - [Output files](Output-files)

@@ -72,7 +72,7 @@ Parametrizations skip the Lagrangian: they keep `pba->field_evolution_smg = _FAL
 - **Parsing**, again in `gravity_models_gravity_properties_smg`: like `propto_omega`, set the model enum, `field_evolution_smg = _FALSE_`, `M2_evolution_smg = _TRUE_` (so the running of M² is integrated), `parameters_2_size_smg`, and read into `pba->parameters_2_smg` (parametrizations use the `parameters_2_smg` vector; `parameters_smg` belongs to the expansion history).
 - **The α-functions**, in `gravity_models_get_alphas_par_smg`: a chain of `if (pba->gravity_model_smg == …)` blocks, each filling `pvecback[pba->index_bg_kineticity_smg]`, `index_bg_braiding_smg`, `index_bg_tensor_excess_smg`, `index_bg_M2_running_smg` and the Planck-mass entries at the given scale factor. The `propto_omega` block (each α proportional to Ω_smg(a)) is the template. Quantities like Ω_smg = ρ_smg/ρ_tot are already available in `pvecback`.
 
-If you also need a new background evolution, add it to `enum expansion_model` in `include/background.h`, its parsing to `gravity_models_expansion_properties_smg`, and its ρ_smg, p_smg to `gravity_models_get_back_par_smg`. See [Models: Parametrized alphas](Models:-Parametrized-alphas) and [Models: Expansion history](Models:-Expansion-history) for the user-facing side.
+If you also need a new background evolution, add it to `enum expansion_model` in `include/background.h`, its parsing to `gravity_models_expansion_properties_smg`, and its ρ_smg, p_smg to `gravity_models_get_back_par_smg`. See [Models: Parametrized alphas](Parametrized-alphas) and [Models: Expansion history](Expansion-history) for the user-facing side.
 
 ## Testing a new model
 
@@ -83,4 +83,4 @@ If you also need a new background evolution, add it to `enum expansion_model` in
 
 ## Worked example
 
-Commit `31382d65` in the development repository adds a complete model (`cccg_exp`, the conformally coupled cubic galileon of arXiv:2003.06396) in a single self-contained diff — enum, parsing with two submodels and a secondary tuning, G-functions, attractor initial conditions, documentation and two example inis — and can be read as a template for all of the above. The user-facing documentation of the shipped covariant models is in [Models: Covariant theories](Models:-Covariant-theories).
+Commit `31382d65` in the development repository adds a complete model (`cccg_exp`, the conformally coupled cubic galileon of arXiv:2003.06396) in a single self-contained diff — enum, parsing with two submodels and a secondary tuning, G-functions, attractor initial conditions, documentation and two example inis — and can be read as a template for all of the above. The user-facing documentation of the shipped covariant models is in [Models: Covariant theories](Covariant-theories).

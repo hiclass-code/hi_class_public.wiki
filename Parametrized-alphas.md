@@ -15,7 +15,7 @@ At the level of linear perturbations, any Horndeski theory is fully described by
 
 The fifth function is the effective Planck mass M*² itself (in units of the standard Planck mass). It is not independent: hi_class integrates it from the running, d(M*² − 1)/d ln a = α_M M*² (eq. 3.3 of [arXiv:1404.3713](https://arxiv.org/abs/1404.3713)), starting from an initial value that each parametrization prescribes. The exact definitions and sign conventions used by the code are those of the hi_class paper ([arXiv:1605.06102](https://arxiv.org/abs/1605.06102)).
 
-In these models the α's are functions of time chosen *directly*, without reference to any scalar-field Lagrangian. The background is **not** determined by the α's: you must choose the expansion history separately with `expansion_model` and `expansion_smg`, described on the [expansion models](Models:-Expansion-history) page. Both `gravity_model` and `expansion_model` are mandatory for parametrized runs; the code stops with an error if either is missing.
+In these models the α's are functions of time chosen *directly*, without reference to any scalar-field Lagrangian. The background is **not** determined by the α's: you must choose the expansion history separately with `expansion_model` and `expansion_smg`, described on the [expansion models](Expansion-history) page. Both `gravity_model` and `expansion_model` are mandatory for parametrized runs; the code stops with an error if either is missing.
 
 A general run therefore looks like
 
@@ -44,7 +44,7 @@ Each α is proportional to the fractional energy density of the dark energy comp
 
 - α_i(a) = c_i · Ω_smg(a),  for i = K, B, M, T,
 
-where Ω_smg(a) = ρ_smg/ρ_tot is set by the chosen [expansion model](Models:-Expansion-history). This is the most common parametrization in the literature: modified gravity switches on only when dark energy becomes dynamically relevant.
+where Ω_smg(a) = ρ_smg/ρ_tot is set by the chosen [expansion model](Expansion-history). This is the most common parametrization in the literature: modified gravity switches on only when dark energy becomes dynamically relevant.
 
 ```
 gravity_model = propto_omega
@@ -125,4 +125,4 @@ The code translates these into the α basis (with primes denoting d/da and ρ_to
 
 ## Running an example
 
-A minimal, runnable `propto_omega` configuration is shown in the code snippet on the website, [hiclass-code.net](https://hiclass-code.net/#code). Remember that one parameter of the background must be adjusted to satisfy the budget (closure) equation — for parametrized models this is by default the Ω_smg entry of `expansion_smg` — as explained in [Running hi_class](Running-hi_class). The choice of expansion history and its parameters is documented in [Models: Expansion history](Models:-Expansion-history); stability checks that apply to these models are described in [Stability and precision](Stability-and-precision).
+A minimal, runnable `propto_omega` configuration is shown in the code snippet on the website, [hiclass-code.net](https://hiclass-code.net/#code). Remember that one parameter of the background must be adjusted to satisfy the budget (closure) equation — for parametrized models this is by default the Ω_smg entry of `expansion_smg` — as explained in [Running hi_class](Running-hi_class). The choice of expansion history and its parameters is documented in [Models: Expansion history](Expansion-history); stability checks that apply to these models are described in [Stability and precision](Stability-and-precision).
