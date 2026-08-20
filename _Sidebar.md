@@ -25,26 +25,26 @@ Examples:
 - [Example 5: new method in classy. w0-wa][example5]
 
 
-[home]: https://github.com/ardok-m/hi_class_public/wiki
-[Basic-usage]: https://github.com/ardok-m/hi_class_public/wiki/Basic-usage
-[classy]: https://github.com/ardok-m/hi_class_public/wiki/classy:-the-python-wrapper
-[installation]: https://github.com/ardok-m/hi_class_public/wiki/Installation
-[new-models]: https://github.com/ardok-m/hi_class_public/wiki/Introducing-new-models
+[home]: Home
+[Basic-usage]: Basic-usage
+[classy]: classy:-the-python-wrapper
+[installation]: Installation
+[new-models]: Introducing-new-models
 
-[code1]: https://github.com/ardok-m/hi_class_public/wiki/Code1:philosophy-and-structure
-[code2]: https://github.com/ardok-m/hi_class_public/wiki/Code2:indexing
-[code3]: https://github.com/ardok-m/hi_class_public/wiki/Code3:errors
-[code4]: https://github.com/ardok-m/hi_class_public/wiki/Code4:input.c
-[code5]: https://github.com/ardok-m/hi_class_public/wiki/Code5:background.c
-[code6]: https://github.com/ardok-m/hi_class_public/wiki/Code6:thermodynamics.c
-[code7]: https://github.com/ardok-m/hi_class_public/wiki/Code7:perturbations.c
-[code8]: https://github.com/ardok-m/hi_class_public/wiki/Code8:primordial.c
-[code10]: https://github.com/ardok-m/hi_class_public/wiki/Code10:output.c
-[codeX]: https://github.com/ardok-m/hi_class_public/wiki/CodeX:other_modules.c
-[code-classy]: https://github.com/ardok-m/hi_class_public/wiki/classy:classy.pyx_cclassy.pxd
+[code1]: Code1:philosophy-and-structure
+[code2]: Code2:indexing
+[code3]: Code3:errors
+[code4]: Code4:input.c
+[code5]: Code5:background.c
+[code6]: Code6:thermodynamics.c
+[code7]: Code7:perturbations.c
+[code8]: Code8:primordial.c
+[code10]: Code10:output.c
+[codeX]: CodeX:others_modules
+[code-classy]: classy:classy.pyx_cclassy.pxd
 
-[example1]: https://github.com/ardok-m/hi_class_public/wiki/Example1:hi_class-paper-fig2
-[example2]: https://github.com/ardok-m/hi_class_public/wiki/Example2:modify-input.c-new-param
-[example3]: https://github.com/ardok-m/hi_class_public/wiki/Example3:new-model-oscillating-alphas
-[example4]: https://github.com/ardok-m/hi_class_public/wiki/Example4:new-species
-[example5]: https://github.com/ardok-m/hi_class_public/wiki/Example5:new-method-in-classy-w0-wa
+[example1]: Example1:hi_class-paper-fig2
+[example2]: Example2:modify-input.c-new-param
+[example3]: Example3:new-model-oscillating-alphas
+[example4]: Example4:new-species
+[example5]: Example5:new-method-in-classy-w0-wa

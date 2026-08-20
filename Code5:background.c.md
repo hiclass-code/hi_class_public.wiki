@@ -35,7 +35,7 @@ explaining what they are for and how to use them.
 
 Recall that all stored values are saved in the `background` structre, `ba`
 (see [Code 1: Philosophy and
-structure](https://github.com/ardok-m/hi_class_public/wiki/Code1:philosophy-and-structure))
+structure](Code1:philosophy-and-structure))
 and that, along the code, and specially from others modules, we will access
 its contents through a pointer called, `pba`.
 

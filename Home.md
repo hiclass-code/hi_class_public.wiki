@@ -9,7 +9,7 @@ hi_class implements Horndeski's theory in the modern [Cosmic Linear Anisotropy S
 
 Horndeski is the most general scalar-tensor theory described by second-order equations of motion, and contains many well known models, including (but by no means limited to) covariant Galileons, Brans-Dicke, f(R), k-essence and quintessence. hi_class relies on a powerful formulation of the Effective Field Theory for Dark Energy developed in [(Bellini & Sawicki 2014)](https://inspirehep.net/literature/1290333).
 
-The publicly available version (hi_class v2.0, built on CLASS 3) is presented and described in:
+The publicly available version (hi_class v3.0, built on CLASS v3.2.3) is presented and described in:
 
 * _hi_class: Horndeski in the Cosmic Linear Anisotropy Solving System_  
 M. Zumalacarregui, E. Bellini, I. Sawicki, J. Lesgourgues, P. Ferreira [JCAP 1708 (2017) 019](https://inspirehep.net/literature/1462237)
@@ -18,15 +18,15 @@ M. Zumalacarregui, E. Bellini, I. Sawicki, J. Lesgourgues, P. Ferreira [JCAP 170
 
 If you use hi_class in a project, please cite at least the above papers and the original CLASS paper [(Blas _et al._ 2011)](https://inspirehep.net/literature/896300).
 
-hi_class has been used to obtain results in 99 scientific publications [(see full list)](https://miguelzuma.github.io/hi_class_public/#pubs).
+hi_class has been used to obtain results in 99 scientific publications [(see full list)](https://hiclass-code.net/#pubs).
 
 ## The Code
 
 hi_class has been validated against similar codes [(Bellini _et al._ 2017)](https://inspirehep.net/literature/1625713). The results show sub-percent accuracy on cosmological observables across a broad class of models.
 
-To learn how to use CLASS/hi_class please visit the [resources section](https://miguelzuma.github.io/hi_class_public/#resources) and the examples in this Wiki. 
+To learn how to use CLASS/hi_class please visit the [resources section](https://hiclass-code.net/#resources) and the examples in this Wiki. 
 
-hi_class is developed by a team of cosmologists — see [who develops hi_class](https://miguelzuma.github.io/hi_class_public/#team) for the current list and the acknowledgements.
+hi_class is developed by a team of cosmologists — see [who develops hi_class](https://hiclass-code.net/#team) for the current list and the acknowledgements.
 
 The bulk of this Wiki has been developed by Carlos Garcia-Garcia.
 

@@ -1,6 +1,6 @@
 # Example3: Introducing a new gravity model. Oscillating alphas.
 
-In this example we will show you how to introduce a new gravity model. In particular, we will introduce a model with oscillating alphas. The general overview can be found in [Introducing new models](https://github.com/ardok-m/hi_class_public/wiki/Introducing-new-models).
+In this example we will show you how to introduce a new gravity model. In particular, we will introduce a model with oscillating alphas. The general overview can be found in [Introducing new models](Introducing-new-models).
 
 The easiest path to success is just copying what already exists and modify it to your needs. This way, we will start looking for the lines where another gravity model, as `propto_omega`, was defined.
 
