@@ -1,0 +1,1 @@
+[hiclass-code.net](https://hiclass-code.net) · [Repository](https://github.com/hiclass-code/hi_class_public) · [Issues](https://github.com/hiclass-code/hi_class_public/issues) · [Forum](https://groups.google.com/g/class-code)
