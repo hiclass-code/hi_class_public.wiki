@@ -34,3 +34,7 @@ The live wiki is the git repository `git@github.com:hiclass-code/hi_class_public
   corresponding public commit.
 - All internal links in these pages are relative, so the wiki works unchanged under any
   future repository owner/name.
+- `Covariant-theories.md` is the only page with LaTeX (`$$` blocks: the Horndeski and GLPV
+  Lagrangians, M*²). GitHub renders these with KaTeX in wikis as well as in Markdown files,
+  and every block was checked against KaTeX before committing — but the live wiki is the
+  first place they render for real, so look at that section once after publishing.

@@ -6,6 +6,39 @@ This page is the reference for the covariant (full-Lagrangian) scalar-tensor mod
 
 A covariant model is specified by its full Horndeski Lagrangian — the functions G₂(φ,X), G₃(φ,X), G₄(φ,X), G₅(φ,X) with X = ½(φ′/a)² the kinetic term. hi_class then evolves the scalar field and the Friedmann equations together, so the expansion history is a *prediction* of the theory: the keys `expansion_model` / `expansion_smg` do **not** apply here. This is in contrast with [parametrized models](Parametrized-alphas), where you choose the α-functions and must supply an [expansion history](Expansion-history) separately.
 
+### The Lagrangian
+
+hi_class uses the conventions of the code paper ([1605.06102](https://arxiv.org/abs/1605.06102), eqs. 2.1–2.5). The action is
+
+$$
+S[g_{\mu\nu},\phi]=\int\mathrm{d}^4x\,\sqrt{-g}\left[\sum_{i=2}^{5}\frac{1}{8\pi G_{\rm N}}\,\mathcal{L}_i[g_{\mu\nu},\phi]+\mathcal{L}_{\rm m}[g_{\mu\nu},\psi_M]\right],
+$$
+
+with the four Horndeski Lagrangians
+
+$$
+\begin{aligned}
+\mathcal{L}_2 &= G_2(\phi,X),\\
+\mathcal{L}_3 &= -G_3(\phi,X)\,\Box\phi,\\
+\mathcal{L}_4 &= G_4(\phi,X)\,R+G_{4X}(\phi,X)\left[(\Box\phi)^2-\phi_{;\mu\nu}\phi^{;\mu\nu}\right],\\
+\mathcal{L}_5 &= G_5(\phi,X)\,G_{\mu\nu}\phi^{;\mu\nu}-\frac{1}{6}G_{5X}(\phi,X)\left[(\Box\phi)^3+2\phi_{;\mu}{}^{\nu}\phi_{;\nu}{}^{\alpha}\phi_{;\alpha}{}^{\mu}-3\phi_{;\mu\nu}\phi^{;\mu\nu}\Box\phi\right],
+\end{aligned}
+$$
+
+where φ_{;μ} ≡ ∇_μφ, 2X ≡ −∂_μφ ∂^μφ (so X = ½(φ′/a)² on the homogeneous background), R and G_{μν} are the Ricci scalar and the Einstein tensor, and a subscript φ or X is a partial derivative (G_{iX} ≡ ∂G_i/∂X). Matter is minimally and universally coupled to g_{μν}, so the weak equivalence principle holds.
+
+One convention matters when comparing with the literature: **the G's already carry the factor 1/8πG_N**, which lowers their mass dimension by two. General relativity is G₄ = ½ with the other three functions zero — which is why every G₄ quoted on this page starts from ½ rather than from M_p²/2, and why the code's zero-state macro sets `G4 = 1/2` (see [Extending hi_class](Extending-hi_class)).
+
+The effective Planck mass is built from the same functions,
+
+$$
+M_*^2=2\left(G_4-2XG_{4X}+XG_{5\phi}-\frac{H\phi'}{a}XG_{5X}\right),
+$$
+
+and it is M*², together with the four α-functions — not the G's themselves — that the perturbation module works with; their definitions are on [Parametrized alphas](Parametrized-alphas).
+
+Beyond-Horndeski (GLPV) models add two further functions, F₄ and F₅, to ℒ₄ and ℒ₅; they are written out under [Beyond Horndeski and DHOST](#beyond-horndeski-and-dhost) at the end of this page.
+
 Three input keys control the choice of theory:
 
 - `gravity_model` — the name of the Lagrangian (accepted strings and aliases below).
@@ -223,7 +256,20 @@ The F-terms generate the fifth α-function, the kinetic matter mixing α_H, at t
 
 ## Beyond Horndeski and DHOST
 
-hi_class goes beyond Horndeski gravity. Currently the GLPV extension ([Gleyzes, Langlois, Piazza & Vernizzi 1404.6495](https://arxiv.org/abs/1404.6495)) is implemented: the two extra Lagrangian functions F₄, F₅ — available as the constant terms of `glpv_galileon` above — raise no new degree of freedom, and at the level of linear perturbations they enter through a single fifth α-function, the kinetic matter mixing α_H (also available directly in the [`propto_omega_bh` parametrization](Parametrized-alphas)). Support for the broader family of DHOST theories (degenerate higher-order scalar-tensor) is work in progress; for the theory see [Zumalacárregui & García-Bellido, PRD 89, 064046 (2014)](https://arxiv.org/abs/1308.4685) and [Ben Achour et al., JHEP 12 (2016) 100](https://arxiv.org/abs/1608.08135).
+hi_class goes beyond Horndeski gravity. Currently the GLPV extension ([Gleyzes, Langlois, Piazza & Vernizzi 1404.6495](https://arxiv.org/abs/1404.6495)) is implemented: the two extra Lagrangian functions F₄, F₅ — available as the constant terms of `glpv_galileon` above — raise no new degree of freedom, and at the level of linear perturbations they enter through a single fifth α-function, the kinetic matter mixing α_H (also available directly in the [`propto_omega_bh` parametrization](Parametrized-alphas)).
+
+The two functions enter the ℒ₄ and ℒ₅ of the [Horndeski Lagrangian](#the-lagrangian) above as the additional terms
+
+$$
+\begin{aligned}
+\mathcal{L}_4^{\rm bH} &= F_4(\phi,X)\,\epsilon^{\mu\nu\rho}{}_{\sigma}\,\epsilon^{\mu'\nu'\rho'\sigma}\,\phi_{;\mu}\,\phi_{;\mu'}\,\phi_{;\nu\nu'}\,\phi_{;\rho\rho'},\\
+\mathcal{L}_5^{\rm bH} &= F_5(\phi,X)\,\epsilon^{\mu\nu\rho\sigma}\,\epsilon^{\mu'\nu'\rho'\sigma'}\,\phi_{;\mu}\,\phi_{;\mu'}\,\phi_{;\nu\nu'}\,\phi_{;\rho\rho'}\,\phi_{;\sigma\sigma'},
+\end{aligned}
+$$
+
+with ε the antisymmetric Levi-Civita tensor ([Traykova, Bellini & Ferreira 1902.10687](https://arxiv.org/abs/1902.10687), eq. 2.2, in the same normalization as the action above). Setting F₄ = F₅ = 0 returns Horndeski exactly, and with it α_H = 0. In the code they are the `F4` and `F5` members of `struct G_functions_and_derivs`, set alongside the G's; `glpv_galileon` fills them with the constants F₄ = b₄/H₀⁴ and F₅ = b₅/H₀⁶.
+
+Support for the broader family of DHOST theories (degenerate higher-order scalar-tensor) is work in progress; for the theory see [Zumalacárregui & García-Bellido, PRD 89, 064046 (2014)](https://arxiv.org/abs/1308.4685) and [Ben Achour et al., JHEP 12 (2016) 100](https://arxiv.org/abs/1608.08135).
 
 **Numerical caveat for α_H ≠ 0:** the perturbation equations become stiff for k ≳ 0.5/Mpc and the run can die with a "Step size too small" error; the α_H terms are amplified by (k/aH)⁴ factors, so the threshold is roughly independent of the α_H amplitude. Tested mitigations, documented in the shipped inis: restrict the k-range (as `glpv_galileon_cg.ini` does with `P_k_max_h/Mpc = 0.4`), or floor the kineticity (`kineticity_safe_smg = 1e-2`, as `propto_omega_bh.ini` does — rescues parametrized runs at the few-permille level in P(k), but not the covariant Galileon). `propto_omega_bh.ini` also keeps `background_Nloga = 40000`, since the sparser smg default background sampling aggravates the stiffness.
 

@@ -18,7 +18,8 @@ All modified-gravity code lives in the `gravity_smg/` directory, kept separate f
 
 A covariant model in hi_class is a Horndeski (or GLPV) Lagrangian
 
-L = G₂(φ,X) − G₃(φ,X) □φ + G₄(φ,X) R + … + G₅ and beyond-Horndeski F₄, F₅ terms,
+L = G₂(φ,X) − G₃(φ,X) □φ + G₄(φ,X) R + … + G₅ and beyond-Horndeski F₄, F₅ terms
+(written out in full on [Covariant theories](Covariant-theories#the-lagrangian)),
 
 and the code represents it as `struct G_functions_and_derivs`, defined in `gravity_smg/include/gravity_models_smg.h`. Its members are the values of G₂, G₃, G₄, G₅, F₄, F₅ and all the partial derivatives with respect to φ and the kinetic term X that the equations of motion need — `G2`, `G2_X`, `G2_phi`, `G2_Xphi`, … up to fourth derivatives for G₄/G₅ (e.g. `G4_XXXphi`). The macro `DEFAULT_G_FUNCTIONS_AND_DERIVS` in the same header initializes every entry to zero except `G4 = 1/2`, i.e. exactly General Relativity in the code's units (there is also `DG4 = G4 − 1/2`, the deviation from GR, which improves numerical precision when G₄ is close to ½).
 
