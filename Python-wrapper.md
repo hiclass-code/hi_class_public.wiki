@@ -1,47 +1,47 @@
 # Python wrapper
 
-hi_class ships with `classy`, the Cython wrapper inherited from CLASS, extended with methods to inspect modified-gravity quantities such as the effective Newton constant and the gravitational slip. Everything the C code computes is available from Python: spectra, background tables, transfer functions, and the smg-specific diagnostics described below.
+hi_class ships with `hiclassy`, the Cython wrapper inherited from CLASS (where it is called `classy`), extended with methods to inspect modified-gravity quantities such as the effective Newton constant and the gravitational slip. Everything the C code computes is available from Python: spectra, background tables, transfer functions, and the smg-specific diagnostics described below.
 
 ## Building the wrapper
 
 The wrapper is built from the repository root, where `setup.py` and `pyproject.toml` live (the older `python/setup.py` is still present but the root files are the maintained entry point). The default `make` target already includes it:
 
 ```bash
-make            # builds the class executable, libclass.a, and installs classy via pip
+make            # builds the class executable, libclass.a, and installs hiclassy via pip
 ```
 
 or, to (re)install only the Python module:
 
 ```bash
-make classy     # runs `pip install .` in the repository root
+make hiclassy   # runs `pip install .` in the repository root
 ```
 
-Both use whatever `python` resolves to; select an interpreter with `PYTHON=python3 make classy`. You can equivalently run `pip install .` in the repository root yourself — the custom build step in `setup.py` calls `make libclass.a` for you before compiling the extension, so a separate `make` is not strictly required (though you do need `gcc` and the usual build environment; see [Installation](Installation)). The build requirements (`setuptools`, `wheel`, `numpy`, `cython`) are fetched automatically by pip. At runtime the module needs `numpy` and `scipy`.
+Both use whatever `python` resolves to; select an interpreter with `PYTHON=python3 make hiclassy`. You can equivalently run `pip install .` in the repository root yourself — the custom build step in `setup.py` calls `make libclass.a` for you before compiling the extension, so a separate `make` is not strictly required (though you do need `gcc` and the usual build environment; see [Installation](Installation)). The build requirements (`setuptools`, `wheel`, `numpy`, `cython`) are fetched automatically by pip. At runtime the module needs `numpy` and `scipy`.
 
 Check the installation with:
 
 ```bash
-python -c "from classy import Class; import classy; print(classy.__version__)"
+python -c "from hiclassy import HiClass; import hiclassy; print(hiclassy.__version__)"
 ```
 
 ## Installing from PyPI: hiclassy
 
-If you do not need to modify the C code, a separately packaged build of the wrapper is on PyPI as [`hiclassy`](https://pypi.org/project/hiclassy/) (currently versioned 3.3.4.x, tracking the hi_class version):
+If you do not need to modify the C code, the wrapper is on PyPI as [`hiclassy`](https://pypi.org/project/hiclassy/), versioned to track the code (3.3.4.4 at the time of writing):
 
 ```bash
-pip install hiclassy numpy scipy
+pip install hiclassy
 ```
 
-Its import name differs from the locally built wrapper: `from hiclassy import HiClass`. The `HiClass` object exposes the same methods as the `Class` object documented here. The rest of this page uses the locally built `from classy import Class`.
+It gives you the same `from hiclassy import HiClass` as the local build. Note that PyPI carries a source distribution, not a wheel: pip compiles the C code on your machine, so `gcc` and `make` must be available and the install takes a few minutes. From 3.3.4.3 on, `numpy` and `scipy` are declared as dependencies and pip installs them for you; earlier versions require `pip install hiclassy numpy scipy`.
 
 ## Basic usage
 
 Parameters are passed to `set()` as a dictionary with exactly the same keys as an `.ini` file (see [Running hi_class](Running-hi_class)). A minimal run with the `propto_omega` parametrization on a ΛCDM expansion history:
 
 ```python
-from classy import Class
+from hiclassy import HiClass
 
-cosmo = Class()
+cosmo = HiClass()
 cosmo.set({
     'output': 'tCl,pCl,lCl,mPk',
     'lensing': 'yes',
@@ -67,7 +67,7 @@ All the standard CLASS methods work unchanged: `raw_cl()`, `density_cl()`, `pk_l
 
 ## hi_class-specific methods
 
-The wrapper adds accessors for the effective gravitational couplings. Conventions (from the docstrings in `python/classy.pyx`): with metric perturbations δg₀₀ = −2Ψ and δgᵢⱼ = −2Φ δᵢⱼ,
+The wrapper adds accessors for the effective gravitational couplings. Conventions (from the docstrings in `python/hiclassy.pyx`): with metric perturbations δg₀₀ = −2Ψ and δgᵢⱼ = −2Φ δᵢⱼ,
 
 - G_eff = −2 k²/a² Φ/δρ (sourcing of the curvature potential Φ),
 - G_matter = −2 k²/a² Ψ/δρ (felt by non-relativistic matter, i.e. structure growth),
@@ -117,4 +117,4 @@ z, alpha_B = bg['z'], bg['braiding_smg']
 
 ## Parameter samplers
 
-The wrapper is what MontePython, Cobaya, and CosmoSIS talk to; links to the maintained interfaces for each sampler are collected in the Interfaces table at [hiclass-code.net/#download](https://hiclass-code.net/#download).
+The wrapper is what MontePython, Cobaya, and CosmoSIS talk to — note that samplers written against CLASS import `classy`, which this release no longer provides, so they need the import pointed at `hiclassy`; links to the maintained interfaces for each sampler are collected in the Interfaces table at [hiclass-code.net/#download](https://hiclass-code.net/#download).

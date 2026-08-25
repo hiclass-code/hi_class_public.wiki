@@ -1,6 +1,6 @@
 # Models: Covariant theories
 
-This page is the reference for the covariant (full-Lagrangian) scalar-tensor models built into hi_class v3 (built on CLASS v3.3.4): what each model is, how to select it, and what every entry of `parameters_smg` means.
+This page is the reference for the covariant (full-Lagrangian) scalar-tensor models built into hi_class v3.3.4.4 (built on CLASS v3.3.4): what each model is, how to select it, and what every entry of `parameters_smg` means.
 
 ## What "covariant" means here
 

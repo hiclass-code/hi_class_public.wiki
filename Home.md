@@ -1,12 +1,12 @@
 # hi_class: Horndeski in the Cosmic Linear Anisotropy Solving System
 
-<img src="https://miguelzuma.github.io/imgs/hi_class.gif" width="200" align="right">
+<img src="https://raw.githubusercontent.com/hiclass-code/hi_class_public/master/docs/imgs/hi_class.gif" width="200" align="right">
 
 hi_class implements Horndeski's theory in the modern [Cosmic Linear Anisotropy Solving System](http://class-code.net/). It computes any linear cosmological observable in seconds — distances, CMB, matter power and number-count spectra — for dark energy and modified gravity models, and interfaces with the standard parameter samplers.
 
 Horndeski is the most general scalar-tensor theory described by second-order equations of motion, and contains many well known models, including covariant Galileons, Brans–Dicke, f(R), k-essence and quintessence. hi_class relies on the Effective Field Theory of Dark Energy formulation developed in [Bellini & Sawicki (2014)](https://arxiv.org/abs/1404.3713). You can specify a model either through its full covariant Lagrangian or directly through the EFT α-functions — see the model pages below.
 
-**Current version: hi_class v3 (built on CLASS v3.3.4).**
+**Current version: hi_class v3.3.4.4 (built on CLASS v3.3.4).**
 
 ## Quick start
 
@@ -14,7 +14,6 @@ Horndeski is the most general scalar-tensor theory described by second-order equ
 git clone https://github.com/hiclass-code/hi_class_public.git
 cd hi_class_public
 make class
-mkdir -p output
 ./class gravity_models/brans_dicke.ini
 ```
 

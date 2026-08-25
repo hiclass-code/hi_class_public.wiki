@@ -29,7 +29,7 @@ Derivatives you leave untouched stay at their GR value, so a minimally coupled q
 
 ## Checklist: adding a covariant model
 
-The complete list of places a new model touches, taken from the most recent worked example — commit `31382d65` in the development repository, which adds the conformally coupled cubic galileon (`cccg_exp`). That commit changes exactly six files:
+The complete list of places a new model touches, taken from the most recent worked example — [commit `31382d65`](https://github.com/hiclass-code/hi_class_public/commit/31382d65), which adds the conformally coupled cubic galileon (`cccg_exp`). That commit changes exactly six files:
 
 ```
 gravity_models/cccg_exp.ini
@@ -84,4 +84,4 @@ If you also need a new background evolution, add it to `enum expansion_model` in
 
 ## Worked example
 
-Commit `31382d65` in the development repository adds a complete model (`cccg_exp`, the conformally coupled cubic galileon of arXiv:2003.06396) in a single self-contained diff — enum, parsing with two submodels and a secondary tuning, G-functions, attractor initial conditions, documentation and two example inis — and can be read as a template for all of the above. The user-facing documentation of the shipped covariant models is in [Models: Covariant theories](Covariant-theories).
+[Commit `31382d65`](https://github.com/hiclass-code/hi_class_public/commit/31382d65) adds a complete model (`cccg_exp`, the conformally coupled cubic galileon of arXiv:2003.06396) in a single self-contained diff — enum, parsing with two submodels and a secondary tuning, G-functions, attractor initial conditions, documentation and two example inis — and can be read as a template for all of the above. The user-facing documentation of the shipped covariant models is in [Models: Covariant theories](Covariant-theories).
