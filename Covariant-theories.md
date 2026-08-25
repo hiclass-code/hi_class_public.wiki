@@ -10,20 +10,21 @@ A covariant model is specified by its full Horndeski Lagrangian — the function
 
 hi_class uses the conventions of the code paper ([1605.06102](https://arxiv.org/abs/1605.06102), eqs. 2.1–2.5). The action is
 
-$$
-S[g_{\mu\nu},\phi]=\int\mathrm{d}^4x\,\sqrt{-g}\left[\sum_{i=2}^{5}\frac{1}{8\pi G_{\rm N}}\,\mathcal{L}_i[g_{\mu\nu},\phi]+\mathcal{L}_{\rm m}[g_{\mu\nu},\psi_M]\right],
-$$
+```
+S[g_μν, φ] = ∫ d⁴x √(−g) [ Σ(i=2..5) (1/8πG_N) ℒ_i[g_μν, φ] + ℒ_m[g_μν, ψ_M] ]
+```
 
 with the four Horndeski Lagrangians
 
-$$
-\begin{aligned}
-\mathcal{L}_2 &= G_2(\phi,X),\\
-\mathcal{L}_3 &= -G_3(\phi,X)\,\Box\phi,\\
-\mathcal{L}_4 &= G_4(\phi,X)\,R+G_{4X}(\phi,X)\left[(\Box\phi)^2-\phi_{;\mu\nu}\phi^{;\mu\nu}\right],\\
-\mathcal{L}_5 &= G_5(\phi,X)\,G_{\mu\nu}\phi^{;\mu\nu}-\frac{1}{6}G_{5X}(\phi,X)\left[(\Box\phi)^3+2\phi_{;\mu}{}^{\nu}\phi_{;\nu}{}^{\alpha}\phi_{;\alpha}{}^{\mu}-3\phi_{;\mu\nu}\phi^{;\mu\nu}\Box\phi\right],
-\end{aligned}
-$$
+```
+ℒ₂ = G₂(φ,X)
+
+ℒ₃ = −G₃(φ,X) □φ
+
+ℒ₄ = G₄(φ,X) R + G₄X(φ,X) [ (□φ)² − φ_;μν φ^;μν ]
+
+ℒ₅ = G₅(φ,X) G_μν φ^;μν − (1/6) G₅X(φ,X) [ (□φ)³ + 2 φ_;μ^ν φ_;ν^α φ_;α^μ − 3 φ_;μν φ^;μν □φ ]
+```
 
 where φ_{;μ} ≡ ∇_μφ, 2X ≡ −∂_μφ ∂^μφ (so X = ½(φ′/a)² on the homogeneous background), R and G_{μν} are the Ricci scalar and the Einstein tensor, and a subscript φ or X is a partial derivative (G_{iX} ≡ ∂G_i/∂X). Matter is minimally and universally coupled to g_{μν}, so the weak equivalence principle holds.
 
@@ -31,9 +32,9 @@ One convention matters when comparing with the literature: **the G's already car
 
 The effective Planck mass is built from the same functions,
 
-$$
-M_*^2=2\left(G_4-2XG_{4X}+XG_{5\phi}-\frac{H\phi'}{a}XG_{5X}\right),
-$$
+```
+M*² = 2 ( G₄ − 2X G₄X + X G₅φ − (Hφ′/a) X G₅X )
+```
 
 and it is M*², together with the four α-functions — not the G's themselves — that the perturbation module works with; their definitions are on [Parametrized alphas](Parametrized-alphas).
 
@@ -260,12 +261,11 @@ hi_class goes beyond Horndeski gravity. Currently the GLPV extension ([Gleyzes, 
 
 The two functions enter the ℒ₄ and ℒ₅ of the [Horndeski Lagrangian](#the-lagrangian) above as the additional terms
 
-$$
-\begin{aligned}
-\mathcal{L}_4^{\rm bH} &= F_4(\phi,X)\,\epsilon^{\mu\nu\rho}{}_{\sigma}\,\epsilon^{\mu'\nu'\rho'\sigma}\,\phi_{;\mu}\,\phi_{;\mu'}\,\phi_{;\nu\nu'}\,\phi_{;\rho\rho'},\\
-\mathcal{L}_5^{\rm bH} &= F_5(\phi,X)\,\epsilon^{\mu\nu\rho\sigma}\,\epsilon^{\mu'\nu'\rho'\sigma'}\,\phi_{;\mu}\,\phi_{;\mu'}\,\phi_{;\nu\nu'}\,\phi_{;\rho\rho'}\,\phi_{;\sigma\sigma'},
-\end{aligned}
-$$
+```
+ℒ₄^bH = F₄(φ,X) ε^μνρ_σ ε^μ′ν′ρ′σ φ_;μ φ_;μ′ φ_;νν′ φ_;ρρ′
+
+ℒ₅^bH = F₅(φ,X) ε^μνρσ ε^μ′ν′ρ′σ′ φ_;μ φ_;μ′ φ_;νν′ φ_;ρρ′ φ_;σσ′
+```
 
 with ε the antisymmetric Levi-Civita tensor ([Traykova, Bellini & Ferreira 1902.10687](https://arxiv.org/abs/1902.10687), eq. 2.2, in the same normalization as the action above). Setting F₄ = F₅ = 0 returns Horndeski exactly, and with it α_H = 0. In the code they are the `F4` and `F5` members of `struct G_functions_and_derivs`, set alongside the G's; `glpv_galileon` fills them with the constants F₄ = b₄/H₀⁴ and F₅ = b₅/H₀⁶.
 
