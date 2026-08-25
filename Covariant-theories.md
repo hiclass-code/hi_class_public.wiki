@@ -26,7 +26,7 @@ with the four Horndeski Lagrangians
 ℒ₅ = G₅(φ,X) G_μν φ^;μν − (1/6) G₅X(φ,X) [ (□φ)³ + 2 φ_;μ^ν φ_;ν^α φ_;α^μ − 3 φ_;μν φ^;μν □φ ]
 ```
 
-where φ_{;μ} ≡ ∇_μφ, 2X ≡ −∂_μφ ∂^μφ (so X = ½(φ′/a)² on the homogeneous background), R and G_{μν} are the Ricci scalar and the Einstein tensor, and a subscript φ or X is a partial derivative (G_{iX} ≡ ∂G_i/∂X). Matter is minimally and universally coupled to g_{μν}, so the weak equivalence principle holds.
+where φ_;μ ≡ ∇_μφ, 2X ≡ −∂_μφ ∂^μφ (so X = ½(φ′/a)² on the homogeneous background), R and G_μν are the Ricci scalar and the Einstein tensor, and a subscript φ or X is a partial derivative (G_iX ≡ ∂G_i/∂X). Matter is minimally and universally coupled to g_μν, so the weak equivalence principle holds.
 
 One convention matters when comparing with the literature: **the G's already carry the factor 1/8πG_N**, which lowers their mass dimension by two. General relativity is G₄ = ½ with the other three functions zero — which is why every G₄ quoted on this page starts from ½ rather than from M_p²/2, and why the code's zero-state macro sets `G4 = 1/2` (see [Extending hi_class](Extending-hi_class)).
 
