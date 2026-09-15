@@ -6,7 +6,7 @@ hi_class implements Horndeski's theory in the modern [Cosmic Linear Anisotropy S
 
 Horndeski is the most general scalar-tensor theory described by second-order equations of motion, and contains many well known models, including covariant Galileons, Brans–Dicke, f(R), k-essence and quintessence. hi_class relies on the Effective Field Theory of Dark Energy formulation developed in [Bellini & Sawicki (2014)](https://arxiv.org/abs/1404.3713). You can specify a model either through its full covariant Lagrangian or directly through the EFT α-functions — see the model pages below.
 
-**Current version: hi_class v3.3.4.4 (built on CLASS v3.3.4).**
+**Current version: hi_class v3.4.0.0 (built on CLASS v3.4.0).**
 
 ## Quick start
 

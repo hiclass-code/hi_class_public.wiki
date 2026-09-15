@@ -14,7 +14,7 @@ git clone https://github.com/hiclass-code/hi_class_public.git
 cd hi_class_public
 ```
 
-or download the [zip of the latest release](https://github.com/hiclass-code/hi_class_public/archive/refs/tags/v3.3.4.4.zip).
+or download the [zip of the latest release](https://github.com/hiclass-code/hi_class_public/archive/refs/tags/v3.4.0.0.zip).
 
 ## Compiling the C code
 

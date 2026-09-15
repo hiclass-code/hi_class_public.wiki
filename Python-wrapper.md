@@ -26,7 +26,7 @@ python -c "from hiclassy import HiClass; import hiclassy; print(hiclassy.__versi
 
 ## Installing from PyPI: hiclassy
 
-If you do not need to modify the C code, the wrapper is on PyPI as [`hiclassy`](https://pypi.org/project/hiclassy/), versioned to track the code (3.3.4.4 at the time of writing):
+If you do not need to modify the C code, the wrapper is on PyPI as [`hiclassy`](https://pypi.org/project/hiclassy/), versioned to track the code (3.4.0.0 at the time of writing):
 
 ```bash
 pip install hiclassy
