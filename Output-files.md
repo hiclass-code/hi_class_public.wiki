@@ -4,7 +4,7 @@ hi_class writes the same output files as CLASS, with extra columns describing th
 
 ## Which files a run writes
 
-As in stock CLASS, all files share the prefix given by `root` (e.g. `root = output/test_`): the spectra you request via `output` go to `<root>cl.dat`, `<root>pk.dat`, `<root>tk.dat` and friends, `write_background = yes` produces `<root>background.dat`, `write_parameters = yes` produces `<root>parameters.ini` and `<root>unused_parameters`, and each entry of `k_output_values` produces a `<root>perturbations_k*.dat` file. The standard files and columns are documented in the [CLASS wiki](https://github.com/lesgourg/class_public/wiki) and in `explanatory.ini`; here we only describe what hi_class adds.
+As in stock CLASS, all files share a prefix derived from `root`: `root = output/test` with `overwrite_root = yes` gives `output/test_`; with the default `overwrite_root = no`, the first available numbered prefix is used (`output/test00_`, `output/test01_`, …). In the filenames below, `<root>` means this final prefix: the spectra you request via `output` go to `<root>cl.dat`, `<root>pk.dat`, `<root>tk.dat` and friends, `write_background = yes` produces `<root>background.dat`, `write_parameters = yes` produces `<root>parameters.ini` and `<root>unused_parameters`, and each entry of `k_output_values` produces a `<root>perturbations_k*.dat` file. The standard files and columns are documented in the [CLASS wiki](https://github.com/lesgourg/class_public/wiki) and in `explanatory.ini`; here we only describe what hi_class adds.
 
 ## Scalar-field columns in `background.dat`
 

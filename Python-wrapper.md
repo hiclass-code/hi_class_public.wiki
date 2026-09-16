@@ -16,7 +16,7 @@ or, to (re)install only the Python module:
 make hiclassy   # runs `pip install .` in the repository root
 ```
 
-Both use whatever `python` resolves to; select an interpreter with `PYTHON=python3 make hiclassy`. You can equivalently run `pip install .` in the repository root yourself — the custom build step in `setup.py` calls `make libclass.a` for you before compiling the extension, so a separate `make` is not strictly required (though you do need `gcc` and the usual build environment; see [Installation](Installation)). The build requirements (`setuptools`, `wheel`, `numpy`, `cython`) are fetched automatically by pip. At runtime the module needs `numpy` and `scipy`.
+Both use whatever `python` resolves to; select an interpreter with `PYTHON=python3 make hiclassy`. You can equivalently run `pip install .` in the repository root yourself — the custom build step in `setup.py` calls `make libclass.a` for you before compiling the extension, so a separate `make` is not strictly required (though you do need `make` and C/C++ compilers; see [Installation](Installation)). The build requirements (`setuptools`, `wheel`, `numpy`, `cython`) are fetched automatically by pip. At runtime the module needs `numpy` and `scipy`.
 
 Check the installation with:
 
@@ -32,7 +32,7 @@ If you do not need to modify the C code, the wrapper is on PyPI as [`hiclassy`](
 pip install hiclassy
 ```
 
-It gives you the same `from hiclassy import HiClass` as the local build. Note that PyPI carries a source distribution, not a wheel: pip compiles the C code on your machine, so `gcc` and `make` must be available and the install takes a few minutes. From 3.3.4.3 on, `numpy` and `scipy` are declared as dependencies and pip installs them for you; earlier versions require `pip install hiclassy numpy scipy`.
+It gives you the same `from hiclassy import HiClass` as the local build. Note that PyPI carries a source distribution, not a wheel: pip compiles the C code on your machine, so `make` and C/C++ compilers must be available. Python 3.9 or newer is required. From 3.3.4.3 on, `numpy` and `scipy` are declared as dependencies and pip installs them for you; earlier versions require `pip install hiclassy numpy scipy`.
 
 ## Basic usage
 
@@ -117,4 +117,4 @@ z, alpha_B = bg['z'], bg['braiding_smg']
 
 ## Parameter samplers
 
-The wrapper is what MontePython, Cobaya, and CosmoSIS talk to — note that samplers written against CLASS import `classy`, which this release no longer provides, so they need the import pointed at `hiclassy`; links to the maintained interfaces for each sampler are collected in the Interfaces table at [hiclass-code.net/#download](https://hiclass-code.net/#download).
+The wrapper is what MontePython, Cobaya, and CosmoSIS talk to — note that samplers written against CLASS import `classy`, which this release no longer provides, so their adapters must support `hiclassy.HiClass` and the hi_class parameters. Compatibility depends on the adapter; changing the module import alone may not be sufficient. See the interface support notes at [hiclass-code.net/#download](https://hiclass-code.net/#download).

@@ -4,9 +4,9 @@
 
 hi_class implements Horndeski's theory in the modern [Cosmic Linear Anisotropy Solving System](http://class-code.net/). It computes any linear cosmological observable in seconds — distances, CMB, matter power and number-count spectra — for dark energy and modified gravity models, and interfaces with the standard parameter samplers.
 
-Horndeski is the most general scalar-tensor theory described by second-order equations of motion, and contains many well known models, including covariant Galileons, Brans–Dicke, f(R), k-essence and quintessence. hi_class relies on the Effective Field Theory of Dark Energy formulation developed in [Bellini & Sawicki (2014)](https://arxiv.org/abs/1404.3713). You can specify a model either through its full covariant Lagrangian or directly through the EFT α-functions — see the model pages below.
+Horndeski is the most general scalar-tensor theory described by second-order equations of motion, and contains many well known models, including covariant Galileons, Brans–Dicke, f(R), k-essence and quintessence. hi_class relies on the Effective Field Theory of Dark Energy formulation developed in [Bellini & Sawicki (2014)](https://arxiv.org/abs/1404.3713). The public code also includes beyond-Horndeski (GLPV) models, `glpv_galileon` and `propto_omega_bh`. You can specify a model either through its full covariant Lagrangian or directly through the EFT α-functions — see the model pages below.
 
-**Current version: hi_class v3.4.0.0 (built on CLASS v3.4.0).**
+**Current version: hi_class v3.4.0.0 (built on CLASS v3.4.0).** CLASS v3.4.0 was merged in September 2026; the matching Python package is `hiclassy` v3.4.0.0. See the [release history](https://hiclass-code.net/news.html) for announcements.
 
 ## Quick start
 
@@ -45,4 +45,4 @@ Model-specific references are listed on the model pages and collected in [Physic
 
 ## Credits
 
-hi_class is developed by a team of cosmologists — see [who develops hi_class](https://hiclass-code.net/#team). It has been used in [99 scientific publications and counting](https://hiclass-code.net/#pubs) and validated against similar codes with sub-percent accuracy ([Bellini *et al.* 2017](https://arxiv.org/abs/1709.09135)). An earlier version of this wiki was developed by Carlos García-García.
+hi_class is developed by a team of cosmologists — see [who develops hi_class](https://hiclass-code.net/#team). It has been used in [a growing collection of scientific publications](https://hiclass-code.net/#pubs) and validated against similar codes with sub-percent accuracy ([Bellini *et al.* 2017](https://arxiv.org/abs/1709.09135)). An earlier version of this wiki was developed by Carlos García-García.

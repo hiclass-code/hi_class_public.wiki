@@ -54,7 +54,7 @@ parameters_smg = c_K, c_B, c_M, c_T, M*^2_ini
 
 The last entry is the initial value of the effective Planck mass, from which M*²(a) is integrated using α_M = c_M Ω_smg(a). Since Ω_smg → 0 at early times, M*²_ini is effectively the early-time Planck mass; `M*^2_ini = 1` recovers the standard value. The default model in `hi_class.ini` is `propto_omega` with `parameters_smg = 1., 0., 0., 0., 1.`, i.e. pure kineticity — a k-essence-like model.
 
-## propto_omega_bh — new in this release
+## propto_omega_bh
 
 `propto_omega` extended beyond Horndeski: a fifth function, the kinetic matter mixing α_H, is added with the same time dependence,
 

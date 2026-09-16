@@ -43,7 +43,7 @@ Beyond-Horndeski (GLPV) models add two further functions, F₄ and F₅, to ℒ�
 Three input keys control the choice of theory:
 
 - `gravity_model` — the name of the Lagrangian (accepted strings and aliases below).
-- `gravity_submodel` — *documented here for the first time*: an optional second key that selects a branch of a model family. It exists for three models: `galileon` (values `cubic`, `quartic`, `quintic`), `glpv_galileon` (value `quartic_cg`) and `cccg_exp` (values `normal_branch`, `canonical`). When a submodel is given, part of the Lagrangian coefficients are fixed internally and `parameters_smg` shrinks to the remaining free entries. When it is omitted, you provide the full internal parameter vector yourself.
+- `gravity_submodel` — an optional second key that selects a branch of a model family. It exists for three models: `galileon` (values `cubic`, `quartic`, `quintic`), `glpv_galileon` (value `quartic_cg`) and `cccg_exp` (values `normal_branch`, `canonical`). When a submodel is given, part of the Lagrangian coefficients are fixed internally and `parameters_smg` shrinks to the remaining free entries. When it is omitted, you provide the full internal parameter vector yourself.
 - `parameters_smg` — comma-separated list of the model parameters, in the exact order given below for each model. The number of entries is checked by the code.
 
 To activate the scalar field, set in your `.ini`:
@@ -67,9 +67,9 @@ Throughout this page M_p = 1 (reduced Planck mass units) and φ′ denotes the c
 | Tracker quintessence | `quintessence_tracker` | — | K_ini, P_ini, V₀, n, m, λ | `quintessence_tracker.ini` | [astro-ph/9910214](https://arxiv.org/abs/astro-ph/9910214) |
 | α-attractor quintessence | `alpha_attractor_canonical` | — | f′_ini, f_ini, α, c², p, n | `alpha_attractor_canonical.ini` | [1803.00661](https://arxiv.org/abs/1803.00661) |
 | Covariant Galileon | `galileon` | `cubic` / `quartic` / `quintic` (or none) | cubic: none; quartic: ξ; quintic: ξ, c₃; no submodel: ξ, c₁, c₂, c₃, c₄, c₅, φ_ini | `galileon_3.ini` … `galileon_5nu.ini` | [1406.0485](https://arxiv.org/abs/1406.0485) |
-| Beyond-Horndeski Galileon *(new in this release)* | `glpv_galileon` | `quartic_cg` (or none) | quartic_cg: ξ; no submodel: ξ, c₁, c₂, c₃, c₄, c₅, b₄, b₅, φ_ini | `glpv_galileon_4.ini`, `glpv_galileon_cg.ini` | [1902.10687](https://arxiv.org/abs/1902.10687) |
+| Beyond-Horndeski Galileon | `glpv_galileon` | `quartic_cg` (or none) | quartic_cg: ξ; no submodel: ξ, c₁, c₂, c₃, c₄, c₅, b₄, b₅, φ_ini | `glpv_galileon_4.ini`, `glpv_galileon_cg.ini` | [1902.10687](https://arxiv.org/abs/1902.10687) |
 | Kinetic gravity braiding | `nkgb` (`n-kgb`, `N-KGB`, `nKGB`) | — | g, n, Rshift0 | `nkgb.ini` | [1110.3598](https://arxiv.org/abs/1110.3598) |
-| Conformally coupled cubic Galileon *(new in this release)* | `cccg_exp` | `normal_branch` / `canonical` (or none) | normal_branch: β, M*²_ini, log₁₀Ω_smg_ini; canonical: β, M*²_ini, log₁₀Ω_smg_ini, c₃; no submodel: Ω_smg_ini, M*²_ini, c₂, c₃, β, V₀ | `cccg_exp.ini`, `cccg_exp_canonical.ini` | [2003.06396](https://arxiv.org/abs/2003.06396) |
+| Conformally coupled cubic Galileon | `cccg_exp` | `normal_branch` / `canonical` (or none) | normal_branch: β, M*²_ini, log₁₀Ω_smg_ini; canonical: β, M*²_ini, log₁₀Ω_smg_ini, c₃; no submodel: Ω_smg_ini, M*²_ini, c₂, c₃, β, V₀ | `cccg_exp.ini`, `cccg_exp_canonical.ini` | [2003.06396](https://arxiv.org/abs/2003.06396) |
 
 All example files live in the `gravity_models/` directory of the code and run out of the box, e.g. `./class gravity_models/brans_dicke.ini`.
 
@@ -183,7 +183,7 @@ The dynamics pulls the field towards the tracker (shift-symmetry attractor) on w
 
 **Without a submodel** you supply all 7 internal parameters yourself, in the order **ξ, c₁, c₂, c₃, c₄, c₅, φ_ini**. Here ξ is the initial value of φ̇H/H₀² and φ_ini is the initial field value (it only matters when c₁ ≠ 0, the tadpole that breaks shift symmetry).
 
-**Tuning:** default `tuning_index_smg = 3` (c₃ is adjusted by shooting to match Ω_smg, with a guess from the cubic tracker condition). If you set `dxdy_guess_smg` you must also set `tuning_index_smg` explicitly.
+**Tuning:** default `tuning_index_smg = 3` (c₃ is adjusted by shooting to match Ω_smg, with a guess from the cubic tracker condition). If you set `tuning_dxdy_guess_smg` you must also set `tuning_index_smg` explicitly.
 
 **Model-specific flag:** `attractor_ic_smg` (default `yes`). When on, the initial ξ is reset to the tracker solution of the cubic equation 5c₅ξ³ + 18c₄ξ² − 6c₃ξ + c₂ = 0 (the root closest to your input ξ is chosen). Set it to `no` to start off the attractor with exactly the ξ you provided.
 
@@ -195,7 +195,7 @@ The dynamics pulls the field towards the tracker (shift-symmetry attractor) on w
 
 **References:** [Barreira et al. 2014 (1406.0485)](https://arxiv.org/abs/1406.0485), [Renk et al. 2017 (1707.02263)](https://arxiv.org/abs/1707.02263).
 
-## Beyond-Horndeski Galileon — new in this release
+## Beyond-Horndeski Galileon
 
 **Lagrangian:** the covariant Galileon of the previous section supplemented by constant beyond-Horndeski terms:
 
@@ -226,7 +226,7 @@ The F-terms generate the fifth α-function, the kinetic matter mixing α_H, at t
 
 **References:** [Deffayet et al. 2010 (1008.0048)](https://arxiv.org/abs/1008.0048), [Kimura et al. 2011 (1110.3598)](https://arxiv.org/abs/1110.3598).
 
-## Conformally coupled cubic Galileon (`cccg_exp`) — new in this release
+## Conformally coupled cubic Galileon (`cccg_exp`)
 
 **Lagrangian:** G₂ = c₂X − 3V₀H₀², G₃ = −2c₃X/H₀², G₄ = ½ e^(βφ) (M_p = 1). A cubic Galileon conformally coupled to gravity through an exponential of the field; β controls the running of the effective Planck mass (α_M). This model produces "imperfect dark energy at equality", see [Zumalacárregui 2020 (2003.06396)](https://arxiv.org/abs/2003.06396).
 

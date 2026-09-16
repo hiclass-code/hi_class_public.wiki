@@ -30,7 +30,7 @@ produces `output/test_cl.dat`, `output/test_pk.dat`, and so on (an underscore is
 * `overwrite_root = no` (the default) — the code appends the first free two-digit number, writing `<root>00_cl.dat`, then `<root>01_cl.dat` on the next run, and so on, so nothing is overwritten.
 * If `root` is not given at all, the default is `output/<name-of-your-ini-file>` with the same numbering behavior.
 
-**The output directory must already exist.** hi_class does not create directories: if `output/` (or whatever directory your `root` points into) is missing, the run stops with an error like `could not open ... with name output/test_cl.dat and mode "w"`. A fresh clone does not ship an `output/` directory, so create it once with `mkdir output` before your first run.
+**The output directory must already exist.** hi_class does not create directories: if `output/` (or whatever directory your `root` points into) is missing, the run stops with an error like `could not open ... with name output/test_cl.dat and mode "w"`. The repository includes `output/`; create any custom output directories with `mkdir -p` before running.
 
 Useful companions to `root` (all verified in this release; the older spelling with spaces, e.g. `write parameters`, is still accepted but deprecated):
 
@@ -39,7 +39,7 @@ Useful companions to `root` (all verified in this release; the older spelling wi
 
 ## Anatomy of a hi_class input file
 
-On top of the standard CLASS parameters (cosmological parameters, `output`, verbosity, ...), a hi_class run is specified by five `_smg` keys. hi_class distinguishes two families of models, which use these keys differently:
+On top of the standard CLASS parameters (cosmological parameters, `output`, verbosity, ...), a hi_class run is specified by the following model-selection and parameter keys. hi_class distinguishes two families of models, which use these keys differently:
 
 | Key | Covariant theories | Parametrized models (EFT of dark energy) |
 |---|---|---|
@@ -106,7 +106,7 @@ For any model with `Omega_smg` set and nonzero, hi_class runs a shooting algorit
 
 You rarely need to set these by hand: every covariant theory ships a sensible default tuning index and guess (e.g. `quintessence_monomial` tunes V₀, the cubic Galileon tunes c₃; the per-model defaults are listed in [Models: Covariant theories](Covariant-theories)), and each example `.ini` documents its choice. If you do override `tuning_dxdy_guess_smg` for a Galileon model you must also give `tuning_index_smg` explicitly — the code stops otherwise.
 
-Some models additionally tune the effective Planck mass today: with `M2_tuning_smg = yes` a second target `M2_today_smg` is enforced by varying the parameter selected with `tuning_index_2_smg` (see `gravity_models/brans_dicke.ini` and `gravity_models/cccg_exp_canonical.ini` for worked configurations).
+Some models additionally tune the effective Planck mass today: with `M2_tuning_smg = yes` a second target `M2_today_smg` is enforced. Brans–Dicke varies the initial field value (internal index 2); `cccg_exp` allows `tuning_index_2_smg = 1` for the initial Planck mass or `4` for the coupling β (see `gravity_models/brans_dicke.ini` and `gravity_models/cccg_exp_canonical.ini` for worked configurations).
 
 ### Reading the shooting output
 
@@ -133,7 +133,7 @@ The `gravity_models/` directory contains 16 ready-made input files. All of them 
 | `alpha_attractor_canonical.ini` | canonical α-attractor quintessence | best-fit parameters from García-García+18 ([1803.00661](https://arxiv.org/abs/1803.00661)); model-specific flag `log_10_param_alpha`; custom `tuning_index_smg` |
 | `brans_dicke.ini` | Brans–Dicke | radiation-era attractor initial conditions (`phi_prime_ini = 0`); Planck-mass tuning with `M2_tuning_smg`, `M2_today_smg`, `normalize_G_NR` (Avilez+13 [1303.4330](https://arxiv.org/abs/1303.4330), Bellini+17 [1709.09135](https://arxiv.org/abs/1709.09135)) |
 | `cccg_exp.ini` | conformally coupled cubic Galileon, normal branch | `gravity_submodel` selection; imperfect dark energy at equality (Zumalacárregui 20 [2003.06396](https://arxiv.org/abs/2003.06396)); `a_min_stability_test_smg` to skip early-time numerical noise |
-| `cccg_exp_canonical.ini` | conformally coupled cubic Galileon, canonical branch | canonical kinetic term + Λ; simultaneous Ω_smg and M*² tuning via `tuning_index_2_smg` |
+| `cccg_exp_canonical.ini` | conformally coupled cubic Galileon, canonical branch | canonical kinetic term + Λ; simultaneous Ω_smg and M*² tuning via `M2_tuning_smg` |
 | `galileon_3.ini` | cubic Galileon (tracker) | fully fixed by Ω_smg and the tracker condition — empty `parameters_smg`; best fit of Barreira+14 ([1406.0485](https://arxiv.org/abs/1406.0485)) |
 | `galileon_3nu.ini` | cubic Galileon + massive ν | same theory with three degenerate massive neutrinos, best fit of Renk+17 ([1707.02263](https://arxiv.org/abs/1707.02263)) |
 | `galileon_4.ini` | quartic Galileon | one extra parameter ξ ~ (H φ′)/(a H₀²); Barreira+14 best fit |
@@ -211,4 +211,4 @@ One known borderline case: parameter scans that set an explicit `Omega_smg` valu
 
 **The shooting fails to converge.** If the tuning cannot find a parameter value matching the requested Ω_smg (the error is raised in the background module), first switch to `Omega_smg_debug` mode ([above](#omega_smg_debug-running-without-tuning)) and scan the raw parameters to see what Ω_smg the theory can actually reach — the target may not be attainable in that region of parameter space. If it is attainable, help the shooting with a better starting point in `parameters_smg` and a better `tuning_dxdy_guess_smg` (roughly ∂x/∂Ω_smg for the tuned parameter x), or tune a different parameter via `tuning_index_smg`.
 
-**Where to ask.** Open an issue on [GitHub](https://github.com/hiclass-code/hi_class_public/issues) for suspected bugs, and use the [hi_class forum on Google Groups](https://groups.google.com/d/forum/hi_class) for usage questions (searching past threads often helps). General CLASS questions are covered on the [CLASS code site](http://class-code.net); see [Home](Home) for an overview of the documentation and [Physics and papers](Physics-and-papers) for the papers to cite.
+**Where to ask.** For usage questions and suspected bugs, search existing [GitHub issues](https://github.com/hiclass-code/hi_class_public/issues) or open a new one. General CLASS questions are covered on the [CLASS code site](http://class-code.net); see [Home](Home) for an overview of the documentation and [Physics and papers](Physics-and-papers) for the papers to cite.

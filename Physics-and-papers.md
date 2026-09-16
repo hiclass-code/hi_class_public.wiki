@@ -42,4 +42,4 @@ References harvested from the headers of the shipped example files in `gravity_m
 
 ## Everything built with hi_class
 
-A curated list of ~99 publications that used hi_class — constraints, forecasts, model implementations and code extensions — is maintained at **[hiclass-code.net/#pubs](https://hiclass-code.net/#pubs)**.
+The curated list of publications that used hi_class — constraints, forecasts, model implementations and code extensions — is maintained at **[hiclass-code.net/#pubs](https://hiclass-code.net/#pubs)**. The website shows the current total and supports filtering by title, author, journal and arXiv identifier.

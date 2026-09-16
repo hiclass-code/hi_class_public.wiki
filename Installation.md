@@ -4,8 +4,8 @@ How to get and compile hi_class, and how to install the Python wrapper.
 
 ## Requirements
 
-- A C compiler (`gcc` by default; `icc` and `pgcc` are supported via the Makefile).
-- For the Python wrapper: Python 3 with `numpy`, `cython`, `setuptools` and `wheel` (they are declared as build requirements and pulled in automatically when installing with pip).
+- `make`, a C compiler (`gcc` by default), and a C++11 compiler (`g++` by default). Compiler settings are in the `Makefile`.
+- For the Python wrapper: Python 3.9 or newer with `numpy`, `cython`, `setuptools` and `wheel` (they are declared as build requirements and pulled in automatically when installing with pip).
 
 ## Getting the code
 
@@ -14,7 +14,7 @@ git clone https://github.com/hiclass-code/hi_class_public.git
 cd hi_class_public
 ```
 
-or download the [zip of the latest release](https://github.com/hiclass-code/hi_class_public/archive/refs/tags/v3.4.0.0.zip).
+The default `master` branch contains the current code and subsequent updates. For a fixed version, download the [v3.4.0.0 release archive](https://github.com/hiclass-code/hi_class_public/archive/refs/tags/v3.4.0.0.zip).
 
 ## Compiling the C code
 
@@ -44,13 +44,13 @@ PYTHON=python3 make all
 from hiclassy import HiClass
 ```
 
-Alternatively, a prebuilt wrapper is published on PyPI as [`hiclassy`](https://pypi.org/project/hiclassy/):
+Alternatively, the wrapper is published on PyPI as [`hiclassy`](https://pypi.org/project/hiclassy/):
 
 ```bash
 pip install hiclassy
 ```
 
-which provides `from hiclassy import HiClass`. PyPI carries a source distribution rather than a wheel, so pip still compiles the C code locally (`gcc` and `make` required, a few minutes); what you save is managing the repository. For hands-on work with the source tree, the locally built `classy` is preferred.
+which provides `from hiclassy import HiClass`. PyPI carries a source distribution rather than a wheel, so pip still compiles the C code locally (`make` and C/C++ compilers required); what you save is managing the repository. For hands-on work with the source tree, install `hiclassy` from that checkout with `python -m pip install .`, and reinstall it after changing the C or Cython sources.
 
 ## Next steps
 
