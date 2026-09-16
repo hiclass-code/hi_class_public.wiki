@@ -4,7 +4,7 @@ hi_class ships with `hiclassy`, the Cython wrapper inherited from CLASS (where i
 
 ## Switching from CLASS
 
-hi_class retains the functionality of the corresponding CLASS version: hi_class v3.4.0.0 is based on CLASS v3.4.0. The Python interface preserves the standard method names, arguments and return conventions, and adds methods for modified-gravity quantities.
+hi_class retains the functionality of the corresponding CLASS version: hi_class v3.4.0.1 is based on CLASS v3.4.0. The Python interface preserves the standard method names, arguments and return conventions, and adds methods for modified-gravity quantities.
 
 **Since 9 February 2026**, the wrapper uses the module name `hiclassy` and the class name `HiClass` ([rename commit](https://github.com/hiclass-code/hi_class_public/commit/71d746998aa0d167f079ad7273967e88032f258c)). For an existing script using the corresponding CLASS version, the only API naming changes are `classy` → `hiclassy` and `Class` → `HiClass`:
 
@@ -48,7 +48,7 @@ python -c "from hiclassy import HiClass; import hiclassy; print(hiclassy.__versi
 
 ## Installing from PyPI: hiclassy
 
-If you do not need to modify the C code, the wrapper is on PyPI as [`hiclassy`](https://pypi.org/project/hiclassy/), versioned to track the code (3.4.0.0 at the time of writing):
+If you do not need to modify the C code, the wrapper is on PyPI as [`hiclassy`](https://pypi.org/project/hiclassy/), versioned to track the code (3.4.0.1 at the time of writing):
 
 ```bash
 pip install hiclassy

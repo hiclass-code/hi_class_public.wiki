@@ -14,7 +14,7 @@ git clone https://github.com/hiclass-code/hi_class_public.git
 cd hi_class_public
 ```
 
-The default `master` branch contains the current code and subsequent updates. For a fixed version, download the [v3.4.0.0 release archive](https://github.com/hiclass-code/hi_class_public/archive/refs/tags/v3.4.0.0.zip).
+The default `master` branch contains the current code and subsequent updates. For a fixed version, download the [v3.4.0.1 release archive](https://github.com/hiclass-code/hi_class_public/archive/refs/tags/v3.4.0.1.zip).
 
 ## Compiling the C code
 
