@@ -8,6 +8,10 @@ Horndeski is the most general scalar-tensor theory described by second-order equ
 
 **Current version: hi_class v3.4.0.0 (built on CLASS v3.4.0).** CLASS v3.4.0 was merged in September 2026; the matching Python package is `hiclassy` v3.4.0.0. See the [release history](https://hiclass-code.net/news.html) for announcements.
 
+hi_class retains the functionality of the corresponding CLASS version and adds support for modified gravity. hi_class v3.4.0.0 is based on CLASS v3.4.0, so the standard CLASS v3.4.0 features, input parameters and outputs are available.
+
+For Python, the standard methods are preserved: change `classy` → `hiclassy` and `Class` → `HiClass`. These names have been used since 9 February 2026; see [Switching from CLASS](Python-wrapper#switching-from-class).
+
 ## Quick start
 
 ```bash

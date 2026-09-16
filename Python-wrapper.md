@@ -2,6 +2,28 @@
 
 hi_class ships with `hiclassy`, the Cython wrapper inherited from CLASS (where it is called `classy`), extended with methods to inspect modified-gravity quantities such as the effective Newton constant and the gravitational slip. Everything the C code computes is available from Python: spectra, background tables, transfer functions, and the smg-specific diagnostics described below.
 
+## Switching from CLASS
+
+hi_class retains the functionality of the corresponding CLASS version: hi_class v3.4.0.0 is based on CLASS v3.4.0. The Python interface preserves the standard method names, arguments and return conventions, and adds methods for modified-gravity quantities.
+
+**Since 9 February 2026**, the wrapper uses the module name `hiclassy` and the class name `HiClass` ([rename commit](https://github.com/hiclass-code/hi_class_public/commit/71d746998aa0d167f079ad7273967e88032f258c)). For an existing script using the corresponding CLASS version, the only API naming changes are `classy` → `hiclassy` and `Class` → `HiClass`:
+
+```python
+# CLASS
+from classy import Class
+cosmo = Class()
+```
+
+```python
+# hi_class
+from hiclassy import HiClass
+cosmo = HiClass()
+```
+
+The rest of the standard method calls, such as `set()`, `compute()`, `lensed_cl()`, `pk()` and `get_background()`, stay the same. To retain existing `Class()` calls, you can instead use `from hiclassy import HiClass as Class`. If your script uses module-qualified names, change `classy.Class()` to `hiclassy.HiClass()` as well.
+
+Standard CLASS parameters remain available. To compute a modified-gravity model, supply its additional hi_class parameters; see [Running hi_class](Running-hi_class). The extra Python methods are listed under [hi_class-specific methods](#hi_class-specific-methods) below.
+
 ## Building the wrapper
 
 The wrapper is built from the repository root, where `setup.py` and `pyproject.toml` live (the older `python/setup.py` is still present but the root files are the maintained entry point). The default `make` target already includes it:
@@ -117,4 +139,4 @@ z, alpha_B = bg['z'], bg['braiding_smg']
 
 ## Parameter samplers
 
-The wrapper is what MontePython, Cobaya, and CosmoSIS talk to — note that samplers written against CLASS import `classy`, which this release no longer provides, so their adapters must support `hiclassy.HiClass` and the hi_class parameters. Compatibility depends on the adapter; changing the module import alone may not be sufficient. See the interface support notes at [hiclass-code.net/#download](https://hiclass-code.net/#download).
+For sampler adapters using the standard CLASS Python API, the same naming changes apply: `classy` → `hiclassy` and `Class` → `HiClass`. The standard method calls remain equivalent. Adapter-specific package discovery and parameter configuration may also need updating so the sampler loads `hiclassy` and passes the requested modified-gravity parameters. See the interface support notes at [hiclass-code.net/#download](https://hiclass-code.net/#download).

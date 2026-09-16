@@ -32,7 +32,7 @@ Test the build:
 
 ## Python wrapper
 
-The wrapper is the CLASS `classy` module renamed to `hiclassy`, extended with hi_class functionality (see [Python wrapper](Python-wrapper)). Build the C library and install the module in one step:
+Since 9 February 2026, the wrapper is named `hiclassy` and its class is named `HiClass`: use `from hiclassy import HiClass` instead of `from classy import Class`, and `HiClass()` instead of `Class()`. All standard methods of the corresponding CLASS version retain their names and calling conventions, with additional methods for modified gravity (see [Switching from CLASS](Python-wrapper#switching-from-class)). Build the C library and install the module in one step:
 
 ```bash
 PYTHON=python3 make all
